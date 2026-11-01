@@ -3,74 +3,74 @@ import { CamaraPauta, ClubeLivro, EventoComunitario } from "./types";
 export const mockCamaraPautas: CamaraPauta[] = [
   {
     id: "camara-01",
-    titulo: "Resumo da Câmara: Linhas de Ônibus e Tarifa nos Bairros",
-    data: "2026-10-28",
-    tema: "Transporte",
+    titulo: "Repasse Financeiro e Emendas ao Hospital Carlos Fernando Malzoni",
+    data: "2026-10-27",
+    tema: "Saúde",
     resumo:
-      "A Câmara discutiu o corte de horários das linhas de ônibus para os bairros Paraíso, Silveira e Vila Santa Cruz aos finais de semana. Aprovou-se um requerimento cobrando da concessionária o restabelecimento imediato da frequência, além de estudo para subsídio público e tarifa social estudantil.",
-    status: "Em Votação",
+      "Aprovado em plenário o repasse complementar e destinação de emendas parlamentares impositivas para custeio do Hospital de Matão (Santa Casa). A medida visa garantir a compra de insumos cirúrgicos e a manutenção dos leitos de UTI, diminuindo o tempo de espera no Pronto-Socorro para moradores do município.",
+    status: "Aprovado",
     impactoDireto:
-      "Pode restabelecer ônibus a cada 30 minutos aos sábados e domingos para quem trabalha ou estuda longe do centro.",
+      "Garante recursos para manter cirurgias eletivas e reduzir a fila de espera na triagem de emergência.",
     linkOficial: "https://www.camaramatao.sp.gov.br",
   },
   {
     id: "camara-02",
-    titulo: "Destinação Orçamentária para Espaços Culturais e Praças da Juventude",
-    data: "2026-10-21",
-    tema: "Cultura",
+    titulo: "Fiscalização do Transporte Coletivo e Horários nos Bairros",
+    data: "2026-10-27",
+    tema: "Transporte",
     resumo:
-      "Aprovada a emenda que reserva 1,8% do orçamento livre de obras para manutenção e iluminação de praças públicas periféricas, instalação de pontos de Wi-Fi comunitário e reativação da concha acústica municipal para eventos autônomos de jovens.",
-    status: "Aprovado",
+      "Requerimento cobrando explicações da Secretaria de Trânsito e da concessionária sobre atrasos recorrentes e cortes de linhas aos fins de semana nos bairros Paraíso, Silveira e Vila Santa Cruz. Trabalhadores e estudantes relatam esperas de até 2 horas nos pontos aos domingos.",
+    status: "Em Votação",
     impactoDireto:
-      "Verba garantida para reformas de pistas de skate, quadras abertas e fomento aos saraus e rodas de conversa de rua.",
+      "Pressiona pela volta dos ônibus de hora em hora aos sábados e domingos para quem trabalha longe do centro.",
     linkOficial: "https://www.camaramatao.sp.gov.br",
   },
   {
     id: "camara-03",
-    titulo: "Ampliação do Atendimento Noturno no Posto de Saúde Central",
-    data: "2026-10-14",
-    tema: "Saúde",
+    titulo: "Audiências Públicas para a Lei Orçamentária Anual (LOA)",
+    data: "2026-10-28",
+    tema: "Transparência",
     resumo:
-      "Proposta para estender a triagem de atenção básica até as 22h, aliviando a sobrecarga do Pronto-Socorro do Hospital Carlos Fernando Malzoni para casos de menor complexidade de trabalhadores do comércio e indústria.",
+      "Definido o calendário de audiências públicas para debater onde a Prefeitura vai aplicar a verba municipal em 2027. O projeto abre espaço para a população sugerir reformas de praças, priorização de postos de saúde da família e incentivo a eventos da juventude.",
     status: "Em Votação",
     impactoDireto:
-      "Trabalhadores com jornada comercial poderão consultar clínico geral e retirar remédios após o expediente.",
+      "Oportunidade para os bairros exigirem que o orçamento atenda praças e iluminação pública na periferia.",
     linkOficial: "https://www.camaramatao.sp.gov.br",
   },
   {
     id: "camara-04",
-    titulo: "Fortalecimento e Remuneração Justa para Cooperativas de Reciclagem",
-    data: "2026-10-07",
+    titulo: "Prevenção a Enchentes e Desassoreamento do Córrego São Lourenço",
+    data: "2026-10-29",
     tema: "Meio Ambiente",
     resumo:
-      "Projeto que regulamenta o contrato de prestação de serviço entre a Prefeitura e as famílias de catadores de materiais recicláveis de Matão, fornecendo EPIs, galpão salubre e pagamento por tonelada recolhida.",
+      "Aprovada indicação que cobra a limpeza, retirada de entulho e desassoreamento nas margens do Córrego São Lourenço antes das fortes chuvas de verão. O objetivo é evitar inundações que historicamente prejudicam famílias e o comércio nas áreas mais baixas de Matão.",
     status: "Aprovado",
     impactoDireto:
-      "Dignidade trabalhista para os recicladores locais e redução do volume de lixo descartado incorretamente.",
+      "Protege residências próximas ao córrego contra alagamentos e perdas materiais durante os temporais de fim de ano.",
     linkOficial: "https://www.camaramatao.sp.gov.br",
   },
   {
     id: "camara-05",
-    titulo: "Transparência Ativa: Transmissão e Votação Nominal em Telão",
-    data: "2026-09-30",
-    tema: "Transparência",
+    titulo: "Adequação de Cargos no Concurso Público Municipal",
+    data: "2026-10-30",
+    tema: "Educação",
     resumo:
-      "Obrigatoriedade de painel eletrônico com votos de cada vereador visíveis na transmissão ao vivo pelo YouTube e afixação semanal das atas resumidas nos quadros de avisos dos postos de saúde e escolas.",
+      "A Câmara deliberou sobre a criação e adequação do quadro de vagas para o novo Concurso da Prefeitura de Matão. O foco está na contratação de professores de apoio, monitores de creches municipais e agentes comunitários de saúde para os novos bairros residenciais.",
     status: "Aprovado",
     impactoDireto:
-      "Você poderá checar em segundos como cada vereador votou nas leis que afetam seu bairro sem jargões jurídicos.",
+      "Mais monitores nas creches e escolas municipais, garantindo suporte para crianças com necessidades específicas.",
     linkOficial: "https://www.camaramatao.sp.gov.br",
   },
   {
     id: "camara-06",
-    titulo: "Incentivo Fiscal Irrestrito a Loteamentos Fechados",
-    data: "2026-09-18",
-    tema: "Habitação",
+    titulo: "Cronograma de Castração e Atendimento do Castramóvel nos Bairros",
+    data: "2026-10-31",
+    tema: "Saúde",
     resumo:
-      "Proposta de isenção de taxas cartorárias e tributos de infraestrutura para novos condomínios de alto padrão sem contrapartida de habitação popular no município.",
-    status: "Arquivado",
+      "Requerimento solicitando cronograma detalhado de circulação do Castramóvel pelos bairros afastados do centro. A meta é viabilizar castrações gratuitas de cães e gatos, auxiliando protetores independentes e famílias de baixa renda de Matão.",
+    status: "Em Votação",
     impactoDireto:
-      "Foi barrada a tentativa de beneficiar especulação imobiliária sem gerar habitação acessível para famílias de baixa renda.",
+      "Acesso gratuito à castração veterinária perto de casa para quem não tem condução para levar o animal até o centro.",
     linkOficial: "https://www.camaramatao.sp.gov.br",
   },
 ];
@@ -82,7 +82,7 @@ export const mockClubeLivroAtual: ClubeLivro = {
   cicloAtual: true,
   leituraSugerida: "Capítulos 1 e 2: Febre do Ouro, Febre da Prata e o Rei Açúcar",
   localEncontro: "Espaço Casa Pipa (Matão - SP)",
-  dataEncontro: "Quinta-feira, às 19h30",
+  dataEncontro: "Quinta-feira, às 19h30 (05/11)",
   sinopse:
     "Uma obra visceral que desvenda as estruturas coloniais e econômicas da pilhagem histórica da América Latina, conectando a extração mineral e a monocultura às desigualdades contemporâneas que ainda reverberam nas cidades brasileiras.",
   capaUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop",
@@ -97,9 +97,9 @@ export const mockClubeLivroAtual: ClubeLivro = {
 export const mockEventosComunitarios: EventoComunitario[] = [
   {
     id: "evento-01",
-    nome: "Competição de Free Fire + Debate: Juventude, Games e Futuro",
-    local: "Espaço Casa Pipa",
-    dataHora: "Sábado, 15h00 às 19h00",
+    nome: "1º Torneio Free Fire + Debate: Juventude, Algoritmos e Futuro",
+    local: "Espaço Cultural Casa Pipa",
+    dataHora: "Sábado (07/11), 15h00 às 19h00",
     categoria: "Campeonato/Cultura Jovem",
     destaque: true,
     tagline: "Disputa em squads no telão com premiação simbólica, seguido de bate-papo aberto sobre algoritmos, trampo digital e a cidade que queremos.",
@@ -109,9 +109,9 @@ export const mockEventosComunitarios: EventoComunitario[] = [
   },
   {
     id: "evento-02",
-    nome: "Roda na Praça: Juventude, Democracia e o Bairro Vivo",
+    nome: "Roda na Praça: O Que a Câmara Municipal Faz Por Nós?",
     local: "Praça Central (Matriz de Matão)",
-    dataHora: "Domingo, 16h30",
+    dataHora: "Domingo (08/11), 16h30",
     categoria: "Roda de Conversa",
     destaque: true,
     tagline: "Microfone aberto, banqueta na calçada, café comunitário e tradução popular do orçamento da prefeitura.",
@@ -122,8 +122,8 @@ export const mockEventosComunitarios: EventoComunitario[] = [
   {
     id: "evento-03",
     nome: "Clube do Livro: As Veias Abertas da América Latina",
-    local: "Espaço Casa Pipa",
-    dataHora: "Quinta-feira, 19h30",
+    local: "Espaço Cultural Casa Pipa",
+    dataHora: "Quinta-feira (05/11), 19h30",
     categoria: "Clube do Livro",
     destaque: false,
     tagline: "Debate dos capítulos 1 e 2 com mediação horizontal e pipoca à vontade. Não precisa ter lido tudo para colar!",
@@ -144,4 +144,3 @@ export const mockEventosComunitarios: EventoComunitario[] = [
       "Oficina prática com tesouras, revistas antigas, xerox e cola de trigo para produzir cartazes e fanzines comunitários.",
   },
 ];
-
