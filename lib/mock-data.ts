@@ -7,76 +7,78 @@ export const mockCamaraPautas: CamaraPauta[] = [
     data: "2026-10-27",
     tema: "Saúde",
     resumo:
-      "Por meio da Indicação nº 637/2026, a vereadora Ana Mondini cobrou que a Prefeitura e as UBSs façam cumprir a Lei Municipal nº 5.729/2023. A legislação garante a realização de mamografia pelo SUS em até 30 dias e consulta com especialista em 15 dias. A parlamentar apontou uma contradição: enquanto a superintendência do Hospital de Matão informa que há vagas ociosas para exames, mulheres nos postos de saúde relatam que não conseguem agendar por desconhecimento da lei por parte das unidades.",
+      "A vereadora Ana Mondini apresentou a Indicação nº 637/2026 cobrando da Secretaria de Saúde a divulgação e o cumprimento da Lei Municipal nº 5.729/2023 nas UBSs e postos de Saúde da Família. A lei assegura mamografia pelo SUS em até 30 dias e especialista em 15 dias. A parlamentar apontou uma contradição: o Hospital de Matão relata que sobram cotas de exames, mas mulheres nas unidades básicas não conseguem agendar por falta de informação das equipes da ponta.",
     status: "Aprovado",
     impactoDireto:
-      "Mulheres a partir de 35 anos têm direito legal de realizar o exame em no máximo 30 dias na rede municipal de Matão, com prioridade ginecológica em até 5 dias em caso de suspeita.",
+      "Mulheres a partir de 35 anos têm direito legal a mamografia em no máximo 30 dias em Matão, com prioridade ginecológica em até 5 dias em casos de suspeita.",
     linkOficial:
       "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9033/vereadora-cobra-divulgacao-da-lei-que-garante-mamografia-em-ate-30-dias/",
   },
   {
     id: "camara-02",
-    titulo: "Fiscalização do Transporte Coletivo e Horários nos Bairros",
-    data: "2026-10-27",
-    tema: "Transporte",
-    resumo:
-      "Requerimento cobrando explicações da Secretaria de Trânsito e da concessionária sobre atrasos recorrentes e cortes de linhas aos fins de semana nos bairros Paraíso, Silveira e Vila Santa Cruz. Trabalhadores e estudantes relatam esperas de até 2 horas nos pontos aos domingos.",
-    status: "Em Votação",
-    impactoDireto:
-      "Pressiona pela volta dos ônibus de hora em hora aos sábados e domingos para quem trabalha longe do centro.",
-    linkOficial:
-      "https://www.camaramatao.sp.gov.br/portal/0/galeria-de-videos/1268/37-sessao-ordinaria-da-camara-municipal-de-matao-realizada-em-27102026",
-  },
-  {
-    id: "camara-03",
-    titulo: "Audiências Públicas para a Lei Orçamentária Anual (LOA)",
+    titulo: "Prevenção contra Dengue: Cobrança de Mutirões de Limpeza nos Bairros",
     data: "2026-10-28",
-    tema: "Transparência",
+    tema: "Saúde",
     resumo:
-      "Definido o calendário de audiências públicas para debater onde a Prefeitura vai aplicar a verba municipal em 2027. O projeto abre espaço para a população sugerir reformas de praças, priorização de postos de saúde da família e incentivo a eventos da juventude.",
+      "O vereador Haroldo Gago encaminhou indicação ao prefeito Cido Ferrari solicitando a intensificação imediata das ações preventivas contra a dengue com a chegada do calor e das chuvas de verão. O pedido propõe mutirões de limpeza nos bairros para retirar entulhos, eliminar criadouros do Aedes aegypti em calhas e terrenos e fiscalizar imóveis para evitar epidemias no município.",
     status: "Em Votação",
     impactoDireto:
-      "Oportunidade para os bairros exigirem que o orçamento atenda praças e iluminação pública na periferia.",
-    linkOficial: "https://www.camaramatao.sp.gov.br/portal/diario-oficial",
-  },
-  {
-    id: "camara-04",
-    titulo: "Prevenção a Enchentes e Desassoreamento do Córrego São Lourenço",
-    data: "2026-10-29",
-    tema: "Meio Ambiente",
-    resumo:
-      "Aprovada indicação que cobra a limpeza, retirada de entulho e desassoreamento nas margens do Córrego São Lourenço antes das fortes chuvas de verão. O objetivo é evitar inundações que historicamente prejudicam famílias e o comércio nas áreas mais baixas de Matão.",
-    status: "Aprovado",
-    impactoDireto:
-      "Protege residências próximas ao córrego contra alagamentos e perdas materiais durante os temporais de fim de ano.",
+      "Eliminação de focos do mosquito transmissor da dengue nas ruas e terrenos baldios próximos às residências antes do período crítico de chuva.",
     linkOficial:
       "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9035/chuvas-e-calor-acendem-alerta-e-vereador-cobra-acoes-preventivas-contra-a-dengue/",
   },
   {
-    id: "camara-05",
-    titulo: "Adequação de Cargos no Concurso Público Municipal",
+    id: "camara-03",
+    titulo: "Causa Animal: Projeto 'Dezembro Caramelo' Incentiva Adoção de Cães sem Raça Definida",
     data: "2026-10-30",
+    tema: "Meio Ambiente",
+    resumo:
+      "Os vereadores Policial Carmo e Paulo Bernardi protocolaram Projeto de Lei instituindo a campanha 'Dezembro Caramelo' no Calendário Oficial de Matão. O projeto usa a figura do cachorro vira-lata caramelo para combater o abandono e maus-tratos de animais (comuns nas férias de fim de ano), além de apoiar feiras de adoção responsável e mutirões de castração com protetores locais.",
+    status: "Em Votação",
+    impactoDireto:
+      "Apoio a feiras de adoção responsável e fortalecimento de campanhas de castração e proteção animal nos bairros da cidade.",
+    linkOficial:
+      "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9042/dezembro-caramelo-busca-incentivar-adocao-de-animais-sem-raca-definida/",
+  },
+  {
+    id: "camara-04",
+    titulo: "Educação: Certificado Paulo Freire Homenageia Professores da Rede Municipal",
+    data: "2026-10-29",
     tema: "Educação",
     resumo:
-      "A Câmara deliberou sobre a criação e adequação do quadro de vagas para o novo Concurso da Prefeitura de Matão. O foco está na contratação de professores de apoio, monitores de creches municipais e agentes comunitários de saúde para os novos bairros residenciais.",
+      "A Câmara realizou sessão solene comemorativa dos 20 anos do Certificado Educador Paulo Freire (Decreto Legislativo nº 11/2006, do vereador Cidinho). Foram homenageados três professores indicados pelo Conselho Municipal de Educação, com destaque para José Renato Borges Pereira (Zé Renato), professor de Educação Física da E.M. Adelino Bordignon por mais de 31 anos e pioneiro na inclusão e esporte paralímpico.",
     status: "Aprovado",
     impactoDireto:
-      "Mais monitores nas creches e escolas municipais, garantindo suporte para crianças com necessidades específicas.",
+      "Valorização pública e reconhecimento oficial do trabalho de educadores que dedicam décadas à inclusão escolar de crianças e jovens em Matão.",
     linkOficial:
       "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9044/certificado-educador-paulo-freire-reconhece-tres-professores-da-rede-municipal/",
   },
   {
-    id: "camara-06",
-    titulo: "Cronograma de Castração e Atendimento do Castramóvel nos Bairros",
-    data: "2026-10-31",
-    tema: "Saúde",
+    id: "camara-05",
+    titulo: "Cidadania e Memória: Denominação da Avenida Liz Mendes no Villa Flora",
+    data: "2026-10-27",
+    tema: "Cultura",
+    status: "Aprovado",
     resumo:
-      "Requerimento solicitando cronograma detalhado de circulação do Castramóvel pelos bairros afastados do centro. A meta é viabilizar castrações gratuitas de cães e gatos, auxiliando protetores independentes e famílias de baixa renda de Matão.",
-    status: "Em Votação",
+      "No 14º Pequeno Expediente de 2026, a Câmara realizou a solenidade de entrega da placa de denominação da Avenida Liz Mendes (antiga Avenida 01 do loteamento Villa Flora). A homenagem foi instituída pela Lei Ordinária nº 6.436/2026, de autoria do vereador Roberto Hiro, eternizando a memória da menina e a dedicação de sua família na luta pela saúde infantil.",
+    status: "Aprovado",
     impactoDireto:
-      "Acesso gratuito à castração veterinária perto de casa para quem não tem condução para levar o animal até o centro.",
+      "Oficialização de endereço público no bairro Villa Flora em homenagem à memória e conscientização sobre cuidados de saúde na infância.",
     linkOficial:
-      "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9042/dezembro-caramelo-busca-incentivar-adocao-de-animais-sem-raca-definida/",
+      "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9043/camara-homenageia-a-pequena-liz-mendes-com-denominacao-de-avenida-no-villa-flora/",
+  },
+  {
+    id: "camara-06",
+    titulo: "Plenário: Transmissão da 37ª Sessão Ordinária da Câmara Municipal de Matão",
+    data: "2026-10-27",
+    tema: "Transparência",
+    status: "Aprovado",
+    resumo:
+      "Gravação oficial na íntegra da 37ª Sessão Ordinária realizada em 27/10/2026. O vídeo registra a leitura do expediente, votações de requerimentos de cobrança aos secretários municipais e os pronunciamentos dos vereadores sobre iluminação pública, trânsito e zeladoria nos bairros de Matão.",
+    impactoDireto:
+      "Acesso transparente e irrestrito ao vídeo completo da sessão para que qualquer cidadão fiscalize as falas e votos de cada parlamentar.",
+    linkOficial:
+      "https://www.camaramatao.sp.gov.br/portal/0/galeria-de-videos/1268/37-sessao-ordinaria-da-camara-municipal-de-matao-realizada-em-27102026",
   },
 ];
 
