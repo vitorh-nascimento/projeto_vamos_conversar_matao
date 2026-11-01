@@ -1,1 +1,117 @@
-# projeto_vamos_conversar_matao
+# Vamos Conversar? — Matão - SP
+> **Aplicação Web Oficial & Headless CMS para a Iniciativa Comunitária Popular de Matão (SP)**  
+> *Política, História, Clube do Livro e Cultura Jovem em linguagem acessível e transparente.*
+
+---
+
+## 🌟 Visão Geral
+
+O **"Vamos Conversar?"** é um coletivo autônomo sediado em **Matão - SP** que promove a ocupação de espaços públicos, debates sobre as decisões da Câmara de Vereadores, clube do livro na **Casa Pipa** e atividades culturais e de eSports (Free Fire) para a juventude da cidade.
+
+Esta plataforma web foi desenvolvida com **Next.js (App Router)**, **Tailwind CSS** e **Notion SDK (`@notionhq/client`)**, operando sob a filosofia de design **Editorial Cívico / Swiss Brutalism Suave** (Preto profundo `#0A0A0A`, Vermelho Manifesto `#DC2626` e Branco Puro `#FFFFFF`).
+
+---
+
+## 📱 Destaques Mobile-First & Desktop
+
+- **Mobile Ergonomics**: Áreas de clique confortáveis (mínimo de 44x44px), navegação por drawer responsiva, tipografia fluida (`text-3xl sm:text-6xl md:text-7xl`) e zero quebras horizontais de viewport.
+- **Desktop Otimizado**: Grid de 2 a 3 colunas, cards em alto contraste inspirados no layout de fanzines e transparência pública, cards 3D para o livro do mês e mapas com coordenadas geográficas de Matão.
+- **Ultra-Rápido & ISR**: Incremental Static Regeneration com `revalidate = 3600` (revalidação estática horária) e rota para webhook on-demand (`/api/revalidate`), garantindo carregamento instantâneo em conexões móveis 3G/4G.
+- **Fallback Automático (Zero Downtime)**: Caso a integração com o Notion não esteja configurada ou a API fique temporariamente indisponível, a plataforma carrega instantaneamente dados realistas e contextualizados de Matão (`lib/mock-data.ts`).
+
+---
+
+## 🏛️ Esquemas das Tabelas do Notion
+
+Para sincronizar suas pautas e eventos diretamente pelo Notion, crie três bancos de dados (Databases) no seu workspace do Notion com as seguintes propriedades:
+
+### 1. Tabela da Câmara Municipal (`NOTION_DATABASE_CAMARA_ID`)
+| Propriedade | Tipo no Notion | Descrição / Exemplo |
+| :--- | :--- | :--- |
+| `Titulo` | **Title** | Nome da pauta (ex: *Resumo da Câmara: Linhas de Ônibus*) |
+| `Data` | **Date** | Data da sessão dos vereadores |
+| `Tema` | **Select** | *Saúde*, *Transporte*, *Educação*, *Cultura*, *Meio Ambiente* |
+| `Resumo` | **Rich Text** | Tradução didática do impacto das decisões para a população |
+| `Status` | **Select** | *Em Votação*, *Aprovado*, *Arquivado* |
+| `LinkOficial` | **URL** | Link para a ata ou transmissão oficial no portal da câmara |
+
+### 2. Tabela do Clube de Leitura (`NOTION_DATABASE_LIVROS_ID`)
+| Propriedade | Tipo no Notion | Descrição / Exemplo |
+| :--- | :--- | :--- |
+| `Livro` | **Title** | Título do livro (ex: *As Veias Abertas da América Latina*) |
+| `Autor` | **Rich Text** | Nome do autor (ex: *Eduardo Galeano*) |
+| `CicloAtual` | **Checkbox** | Marque `true` para o livro atualmente em debate |
+| `LeituraSugerida` | **Rich Text** | Capítulos da quinzena/mês (ex: *Capítulos 1 e 2*) |
+| `PerguntasNorteadoras` | **Rich Text** | Questões norteadoras separadas por linha para o debate |
+| `DataEncontro` | **Date** | Data e horário do próximo encontro na Casa Pipa |
+
+### 3. Tabela de Eventos & Ações Comunitárias (`NOTION_DATABASE_EVENTOS_ID`)
+| Propriedade | Tipo no Notion | Descrição / Exemplo |
+| :--- | :--- | :--- |
+| `Nome` | **Title** | Título da ação (ex: *Torneio Free Fire + Debate Juventude*) |
+| `Local` | **Rich Text** | Local (ex: *Espaço Cultural Casa Pipa*, *Praça Central*) |
+| `DataHora` | **Date** | Horário e data do evento |
+| `Categoria` | **Select** | *Clube do Livro*, *Roda de Conversa*, *Campeonato/Cultura Jovem* |
+| `LinkInscricao` | **URL** | Link para grupo do WhatsApp ou formulário |
+
+---
+
+## ⚙️ Variáveis de Ambiente (`.env.local`)
+
+Copie o arquivo de exemplo:
+```bash
+cp .env.example .env.local
+```
+
+Preencha os valores:
+```env
+# Token secreto gerado em notion.so/my-integrations
+NOTION_API_KEY=secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# IDs dos bancos de dados (encontrados na URL de cada tabela do Notion)
+NOTION_DATABASE_CAMARA_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+NOTION_DATABASE_LIVROS_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+NOTION_DATABASE_EVENTOS_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Links de engajamento da comunidade de Matão
+NEXT_PUBLIC_WHATSAPP_URL=https://chat.whatsapp.com/invite-vamos-conversar-matao
+NEXT_PUBLIC_INSTAGRAM_URL=https://instagram.com/vamosconversar.matao
+```
+
+> **Nota:** Lembre-se de conceder acesso aos bancos de dados à sua integração no Notion (**Connections > Connect to...**).
+
+---
+
+## 🚀 Como Executar Localmente
+
+### 1. Instalar dependências
+```bash
+npm install
+```
+
+### 2. Rodar o servidor de desenvolvimento
+```bash
+npm run dev
+```
+Acesse `http://localhost:3000` no seu navegador ou celular.
+
+### 3. Build de produção
+```bash
+npm run build
+npm start
+```
+
+---
+
+## ⚡ Revalidação Sob Demanda (Webhook Notion)
+
+Para atualizar a página inicial sem esperar o ciclo de 1 hora do ISR:
+```bash
+curl -X POST "http://localhost:3000/api/revalidate"
+```
+
+---
+
+## 📍 Coletivo Vamos Conversar?
+*Matão - SP • Brasil (21°36'S 48°21'W)*  
+Sede de debates: **Espaço Cultural Casa Pipa** e praças públicas da cidade.
