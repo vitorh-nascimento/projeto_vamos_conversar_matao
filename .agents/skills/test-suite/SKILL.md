@@ -35,3 +35,4 @@ Antes de publicar qualquer atualização, verifique no navegador (F12 > modo dis
 - [ ] **Tamanho dos Botões:** Todos os botões possuem área de toque maior ou igual a 44x44px.
 - [ ] **Modais de Ação:** Fecham com tecla Esc e ao tocar no backdrop escurecido.
 - [ ] **Cards da Câmara:** Filtros de temas funcionam com toque e rolagem lateral suave.
+

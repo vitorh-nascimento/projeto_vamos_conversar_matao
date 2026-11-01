@@ -45,3 +45,4 @@ Esta skill estabelece os padrões técnicos e visuais para criar e modificar com
   * Reserve `"use client"` apenas para componentes com estado ou interações no navegador (ex: modais, acordions de perguntas, gaveta de menu mobile).
 * **Caching e ISR**:
   * Mantenha `export const revalidate = 3600;` nas rotas que consomem dados do Notion.
+

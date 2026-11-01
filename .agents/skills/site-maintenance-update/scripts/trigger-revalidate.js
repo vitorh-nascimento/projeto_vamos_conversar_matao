@@ -28,3 +28,4 @@ client.get(targetUrl, (res) => {
 }).on("error", (err) => {
   console.error("✗ Erro ao solicitar revalidação:", err.message);
 });
+

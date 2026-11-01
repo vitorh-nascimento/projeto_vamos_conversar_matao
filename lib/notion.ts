@@ -96,39 +96,36 @@ export async function getCamaraPautas(): Promise<CamaraPauta[]> {
       return mockCamaraPautas;
     }
 
-    const pautas: CamaraPauta[] = response.results
-      .map((page: any) => {
-        const props = page.properties || {};
-        const titulo = getTitle(props.Titulo || props.Name || props.title);
-        
-        // Se a linha no Notion estiver totalmente vazia (sem título), ignoramos
-        if (!titulo) return null;
+    const pautas: CamaraPauta[] = [];
+    for (const page of response.results as any[]) {
+      const props = page.properties || {};
+      const titulo = getTitle(props.Titulo || props.Name || props.title);
+      if (!titulo) continue;
 
-        const data =
-          getDate(props.Data || props.Date || props["Data da Sessão"]) ||
-          page.created_time?.split("T")[0] ||
-          new Date().toISOString().split("T")[0];
+      const data =
+        getDate(props.Data || props.Date || props["Data da Sessão"]) ||
+        page.created_time?.split("T")[0] ||
+        new Date().toISOString().split("T")[0];
 
-        const tema = getSelect(props.Tema || props.Tags || props.Categoria) || "Geral";
-        const resumo =
-          getRichText(props.Resumo || props.Descricao) ||
-          "Resumo em elaboração no Notion pelo coletivo.";
-        const status = getSelect(props.Status) || "Em Votação";
-        const linkOficial =
-          getUrl(props.LinkOficial || props.Link) ||
-          "https://www.camaramatao.sp.gov.br";
+      const tema = getSelect(props.Tema || props.Tags || props.Categoria) || "Geral";
+      const resumo =
+        getRichText(props.Resumo || props.Descricao) ||
+        "Resumo em elaboração no Notion pelo coletivo.";
+      const status = getSelect(props.Status) || "Em Votação";
+      const linkOficial =
+        getUrl(props.LinkOficial || props.Link) ||
+        "https://www.camaramatao.sp.gov.br";
 
-        return {
-          id: page.id,
-          titulo,
-          data,
-          tema,
-          resumo,
-          status,
-          linkOficial,
-        };
-      })
-      .filter((p): p is CamaraPauta => p !== null);
+      pautas.push({
+        id: page.id,
+        titulo,
+        data,
+        tema,
+        resumo,
+        status,
+        linkOficial,
+      });
+    }
 
     // Se nenhuma linha válida foi preenchida ainda no Notion, exibe o mock como apoio
     return pautas.length > 0 ? pautas : mockCamaraPautas;
@@ -241,36 +238,35 @@ export async function getEventosComunitarios(): Promise<EventoComunitario[]> {
       return mockEventosComunitarios;
     }
 
-    const eventos: EventoComunitario[] = response.results
-      .map((page: any) => {
-        const props = page.properties || {};
-        const nome = getTitle(props.Nome || props.Name);
-        if (!nome) return null;
+    const eventos: EventoComunitario[] = [];
+    for (const page of response.results as any[]) {
+      const props = page.properties || {};
+      const nome = getTitle(props.Nome || props.Name);
+      if (!nome) continue;
 
-        const local = getRichText(props.Local) || "Matão - SP";
-        const dataHora = getDate(props.DataHora) || "A confirmar no WhatsApp";
-        const categoria = getSelect(props.Categoria) || "Roda de Conversa";
-        const linkInscricao =
-          getUrl(props.LinkInscricao) ||
-          process.env.NEXT_PUBLIC_WHATSAPP_URL ||
-          "https://chat.whatsapp.com/invite-vamos-conversar-matao";
+      const local = getRichText(props.Local) || "Matão - SP";
+      const dataHora = getDate(props.DataHora) || "A confirmar no WhatsApp";
+      const categoria = getSelect(props.Categoria) || "Roda de Conversa";
+      const linkInscricao =
+        getUrl(props.LinkInscricao) ||
+        process.env.NEXT_PUBLIC_WHATSAPP_URL ||
+        "https://chat.whatsapp.com/invite-vamos-conversar-matao";
 
-        return {
-          id: page.id,
-          nome,
-          local,
-          dataHora,
-          categoria,
-          linkInscricao,
-          destaque:
-            categoria.toLowerCase().includes("free fire") ||
-            categoria.toLowerCase().includes("campeonato"),
-          tagline: local.toLowerCase().includes("pipa")
-            ? "Atividade confirmada no Espaço Cultural Casa Pipa com entrada franca."
-            : "Atividade aberta no espaço público da cidade de Matão.",
-        };
-      })
-      .filter((e): e is EventoComunitario => e !== null);
+      eventos.push({
+        id: page.id,
+        nome,
+        local,
+        dataHora,
+        categoria,
+        linkInscricao,
+        destaque:
+          categoria.toLowerCase().includes("free fire") ||
+          categoria.toLowerCase().includes("campeonato"),
+        tagline: local.toLowerCase().includes("pipa")
+          ? "Atividade confirmada no Espaço Cultural Casa Pipa com entrada franca."
+          : "Atividade aberta no espaço público da cidade de Matão.",
+      });
+    }
 
     return eventos.length > 0 ? eventos : mockEventosComunitarios;
   } catch (error) {

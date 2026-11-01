@@ -127,3 +127,4 @@ run().catch((err) => {
   console.error("Erro fatal nos testes:", err);
   process.exit(1);
 });
+

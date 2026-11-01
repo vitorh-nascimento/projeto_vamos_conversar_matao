@@ -61,7 +61,6 @@ export const mockCamaraPautas: CamaraPauta[] = [
     status: "Aprovado",
     resumo:
       "No 14º Pequeno Expediente de 2026, a Câmara realizou a solenidade de entrega da placa de denominação da Avenida Liz Mendes (antiga Avenida 01 do loteamento Villa Flora). A homenagem foi instituída pela Lei Ordinária nº 6.436/2026, de autoria do vereador Roberto Hiro, eternizando a memória da menina e a dedicação de sua família na luta pela saúde infantil.",
-    status: "Aprovado",
     impactoDireto:
       "Oficialização de endereço público no bairro Villa Flora em homenagem à memória e conscientização sobre cuidados de saúde na infância.",
     linkOficial:

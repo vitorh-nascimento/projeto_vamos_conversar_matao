@@ -73,3 +73,4 @@ Ao redigir o campo `Resumo` e classificar a pauta, aplique as regras:
   "LinkOficial": "https://www.camaramatao.sp.gov.br/materia/12345"
 }
 ```
+

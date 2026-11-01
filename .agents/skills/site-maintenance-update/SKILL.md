@@ -64,3 +64,4 @@ $env:Path = "C:\Program Files\nodejs;" + $env:Path
 npm update
 npm run build
 ```
+
