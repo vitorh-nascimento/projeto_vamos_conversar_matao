@@ -144,3 +144,4 @@ export const mockEventosComunitarios: EventoComunitario[] = [
       "Oficina prática com tesouras, revistas antigas, xerox e cola de trigo para produzir cartazes e fanzines comunitários.",
   },
 ];
+

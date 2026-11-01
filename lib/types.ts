@@ -51,3 +51,4 @@ export interface NotionSyncStatus {
   lastUpdated: string;
   error?: string;
 }
+

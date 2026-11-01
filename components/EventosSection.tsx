@@ -148,3 +148,4 @@ export default function EventosSection({ eventos }: EventosSectionProps) {
     </section>
   );
 }
+
