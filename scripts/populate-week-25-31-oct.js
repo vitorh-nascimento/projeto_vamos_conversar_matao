@@ -231,3 +231,4 @@ async function povoarNotion() {
 }
 
 povoarNotion().catch(console.error);
+

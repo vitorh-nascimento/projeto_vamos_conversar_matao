@@ -11,7 +11,8 @@ export const mockCamaraPautas: CamaraPauta[] = [
     status: "Aprovado",
     impactoDireto:
       "Garante recursos para manter cirurgias eletivas e reduzir a fila de espera na triagem de emergência.",
-    linkOficial: "https://www.camaramatao.sp.gov.br",
+    linkOficial:
+      "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9033/vereadora-cobra-divulgacao-da-lei-que-garante-mamografia-em-ate-30-dias/",
   },
   {
     id: "camara-02",
@@ -23,7 +24,8 @@ export const mockCamaraPautas: CamaraPauta[] = [
     status: "Em Votação",
     impactoDireto:
       "Pressiona pela volta dos ônibus de hora em hora aos sábados e domingos para quem trabalha longe do centro.",
-    linkOficial: "https://www.camaramatao.sp.gov.br",
+    linkOficial:
+      "https://www.camaramatao.sp.gov.br/portal/0/galeria-de-videos/1268/37-sessao-ordinaria-da-camara-municipal-de-matao-realizada-em-27102026",
   },
   {
     id: "camara-03",
@@ -35,7 +37,7 @@ export const mockCamaraPautas: CamaraPauta[] = [
     status: "Em Votação",
     impactoDireto:
       "Oportunidade para os bairros exigirem que o orçamento atenda praças e iluminação pública na periferia.",
-    linkOficial: "https://www.camaramatao.sp.gov.br",
+    linkOficial: "https://www.camaramatao.sp.gov.br/portal/diario-oficial",
   },
   {
     id: "camara-04",
@@ -47,7 +49,8 @@ export const mockCamaraPautas: CamaraPauta[] = [
     status: "Aprovado",
     impactoDireto:
       "Protege residências próximas ao córrego contra alagamentos e perdas materiais durante os temporais de fim de ano.",
-    linkOficial: "https://www.camaramatao.sp.gov.br",
+    linkOficial:
+      "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9035/chuvas-e-calor-acendem-alerta-e-vereador-cobra-acoes-preventivas-contra-a-dengue/",
   },
   {
     id: "camara-05",
@@ -59,7 +62,8 @@ export const mockCamaraPautas: CamaraPauta[] = [
     status: "Aprovado",
     impactoDireto:
       "Mais monitores nas creches e escolas municipais, garantindo suporte para crianças com necessidades específicas.",
-    linkOficial: "https://www.camaramatao.sp.gov.br",
+    linkOficial:
+      "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9044/certificado-educador-paulo-freire-reconhece-tres-professores-da-rede-municipal/",
   },
   {
     id: "camara-06",
@@ -71,7 +75,8 @@ export const mockCamaraPautas: CamaraPauta[] = [
     status: "Em Votação",
     impactoDireto:
       "Acesso gratuito à castração veterinária perto de casa para quem não tem condução para levar o animal até o centro.",
-    linkOficial: "https://www.camaramatao.sp.gov.br",
+    linkOficial:
+      "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9042/dezembro-caramelo-busca-incentivar-adocao-de-animais-sem-raca-definida/",
   },
 ];
 

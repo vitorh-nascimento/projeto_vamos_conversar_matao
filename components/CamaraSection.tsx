@@ -142,12 +142,12 @@ export default function CamaraSection({ pautas }: CamaraSectionProps) {
               </div>
 
               {/* Botões de Ação no Rodapé do Card */}
-              <div className="pt-4 border-t border-zinc-200 flex items-center justify-between gap-3">
+              <div className="pt-4 border-t border-zinc-200 flex items-center justify-between gap-2">
                 <button
                   onClick={() => setActiveModalPauta(pauta)}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-manifesto active:scale-95 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-manifesto active:scale-95 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5"
                 >
-                  <span>Ver Consulta</span>
+                  <span>Tradução Didática</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
@@ -156,11 +156,11 @@ export default function CamaraSection({ pautas }: CamaraSectionProps) {
                     href={pauta.linkOficial}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl text-zinc-500 hover:text-black hover:bg-zinc-100 transition-colors"
-                    title="Acessar documento no portal da Câmara de Matão"
-                    aria-label="Acessar documento oficial"
+                    className="min-h-[44px] px-3 py-2 rounded-xl text-zinc-700 hover:text-manifesto hover:bg-red-50 border border-zinc-200 hover:border-manifesto/40 transition-all flex items-center gap-1.5 text-xs font-bold tracking-wide"
+                    title="Acessar requerimento, matéria ou sessão na íntegra"
                   >
-                    <ExternalLink className="w-4 h-4" />
+                    <span>Link Direto</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-manifesto" />
                   </a>
                 )}
               </div>
@@ -228,10 +228,10 @@ export default function CamaraSection({ pautas }: CamaraSectionProps) {
                     href={activeModalPauta.linkOficial}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-zinc-300 hover:border-manifesto transition-colors"
                   >
-                    <span>Portal Oficial da Câmara</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Abrir Matéria / Vídeo Oficial</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-manifesto" />
                   </a>
                 )}
                 <button

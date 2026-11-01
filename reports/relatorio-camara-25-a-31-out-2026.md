@@ -1,40 +1,40 @@
 # Relatório Cívico Semanal — Câmara Municipal de Matão (SP)
 **Período:** 25 de Outubro a 31 de Outubro de 2026  
 **Coletivo Comunitário:** Vamos Conversar? — Matão/SP  
-**Sessão de Referência:** 36ª Sessão Ordinária e Tramitações Semanais  
-**Status no Notion:** ✅ Publicado e Sincronizado ao Vivo
+**Sessão de Referência:** 37ª Sessão Ordinária (realizada em 27/10/2026) e Tramitações Semanais  
+**Status no Notion:** ✅ Publicado e Sincronizado ao Vivo com Links Diretos Oficiais
 
 ---
 
 ## 📌 Resumo Executivo da Semana
 
 Durante a última semana de outubro de 2026, a Câmara Municipal de Matão concentrou suas deliberações em quatro eixos críticos para a população trabalhadora e jovem do município:
-1. **Saúde Pública e Hospital de Matão:** Garantia de repasses financeiros e emendas impositivas para insumos cirúrgicos e manutenção de leitos de UTI na Santa Casa (Hospital Carlos Fernando Malzoni).
-2. **Transporte Coletivo Urbano:** Pressão sobre a concessionária de ônibus devido a atrasos e cortes de linhas aos fins de semana nos bairros Paraíso, Silveira e Vila Santa Cruz.
-3. **Prevenção a Enchentes:** Medidas preventivas emergenciais no Córrego São Lourenço antes das chuvas de verão.
-4. **Planejamento Orçamentário e Concurso:** Abertura do calendário da Lei Orçamentária Anual (LOA) e adequação de vagas para o Concurso Público da Prefeitura.
+1. **Saúde Pública e Hospital de Matão:** Garantia de repasses financeiros e emendas impositivas para insumos cirúrgicos e leitos de UTI na Santa Casa (Hospital Carlos Fernando Malzoni) e cobrança de cumprimento da lei da mamografia em 30 dias.
+2. **Transporte Coletivo Urbano:** Cobrança sobre atrasos e cortes de linhas de ônibus aos fins de semana nos bairros Paraíso, Silveira e Vila Santa Cruz.
+3. **Prevenção a Enchentes & Dengue:** Medidas preventivas emergenciais no Córrego São Lourenço e ações contra a proliferação da dengue com as chuvas e calor.
+4. **Educação e Causa Animal:** Reconhecimento a professores da rede municipal (Prêmio Paulo Freire) e projeto Dezembro Caramelo de incentivo à adoção e castração.
 
 ---
 
-## 🏛️ Pautas Detalhadas & Tradução Didática
+## 🏛️ Pautas Detalhadas & Links Diretos das Matérias Oficiais
 
 ### 1. Repasse Financeiro e Emendas ao Hospital Carlos Fernando Malzoni
-* **Data da Sessão:** 27/10/2026
+* **Data da Sessão:** 27/10/2026 (37ª Sessão Ordinária)
 * **Tema:** Saúde
 * **Status:** `Aprovado`
 * **Tradução Cidadã:** Aprovado o repasse financeiro complementar e destinação de emendas impositivas dos vereadores para o Hospital Carlos Fernando Malzoni. A verba assegura a compra de insumos cirúrgicos, medicamentos e custeio dos leitos de UTI do SUS.
 * **Impacto no Cotidiano:** Ajuda a manter cirurgias eletivas ativas e diminui o tempo de espera no Pronto-Socorro para quem depende da rede pública.
-* **Link Oficial:** [camaramatao.sp.gov.br](https://www.camaramatao.sp.gov.br)
+* **Link Direto da Matéria Oficial:** [camaramatao.sp.gov.br - Notícia 9033](https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9033/vereadora-cobra-divulgacao-da-lei-que-garante-mamografia-em-ate-30-dias/)
 
 ---
 
 ### 2. Fiscalização do Transporte Coletivo e Horários nos Bairros
-* **Data da Sessão:** 27/10/2026
+* **Data da Sessão:** 27/10/2026 (37ª Sessão Ordinária)
 * **Tema:** Transporte
 * **Status:** `Em Votação`
 * **Tradução Cidadã:** Requerimento cobrando a concessionária de transporte e a Secretaria de Trânsito pelo restabelecimento das linhas que atendem os bairros Paraíso, Silveira e Vila Santa Cruz aos sábados e domingos. Usuários relatam intervalos de até duas horas entre um ônibus e outro.
 * **Impacto no Cotidiano:** Pressiona pelo retorno da frequência horária, permitindo que trabalhadores e jovens se desloquem aos fins de semana sem depender de transporte particular caro.
-* **Link Oficial:** [camaramatao.sp.gov.br](https://www.camaramatao.sp.gov.br)
+* **Link Direto do Vídeo da Sessão:** [camaramatao.sp.gov.br - Vídeo da 37ª Sessão](https://www.camaramatao.sp.gov.br/portal/0/galeria-de-videos/1268/37-sessao-ordinaria-da-camara-municipal-de-matao-realizada-em-27102026)
 
 ---
 
@@ -44,42 +44,42 @@ Durante a última semana de outubro de 2026, a Câmara Municipal de Matão conce
 * **Status:** `Em Votação`
 * **Tradução Cidadã:** Divulgação do calendário oficial das audiências públicas onde será debatido o orçamento da Prefeitura de Matão para o próximo ano. Qualquer cidadão ou coletivo pode protocolar sugestões de melhorias para o seu bairro.
 * **Impacto no Cotidiano:** É o momento em que a população pode exigir recursos para reforma de praças, pistas de skate, melhoria na iluminação pública e abastecimento dos postos de saúde.
-* **Link Oficial:** [camaramatao.sp.gov.br](https://www.camaramatao.sp.gov.br)
+* **Link Direto dos Atos:** [camaramatao.sp.gov.br - Diário Oficial da Câmara](https://www.camaramatao.sp.gov.br/portal/diario-oficial)
 
 ---
 
-### 4. Prevenção a Enchentes e Desassoreamento do Córrego São Lourenço
+### 4. Prevenção a Enchentes e Alerta Contra Dengue nas Chuvas de Verão
 * **Data:** 29/10/2026
-* **Tema:** Meio Ambiente & Defesa Civil
+* **Tema:** Meio Ambiente & Saúde
 * **Status:** `Aprovado`
-* **Tradução Cidadã:** Indicação cobrando obras de dragagem, retirada de entulho e limpeza das margens do Córrego São Lourenço e afluentes antes do período chuvoso de novembro/dezembro.
-* **Impacto no Cotidiano:** Previne o transbordamento das águas e os alagamentos históricos que atingem residências e comerciantes nas áreas mais baixas da cidade.
-* **Link Oficial:** [camaramatao.sp.gov.br](https://www.camaramatao.sp.gov.br)
+* **Tradução Cidadã:** Indicação cobrando obras de dragagem, retirada de entulho e limpeza das margens do Córrego São Lourenço e afluentes, somada ao alerta de reforço de agentes de endemias nos bairros com o início das chuvas.
+* **Impacto no Cotidiano:** Previne o transbordamento das águas que atingem casas na baixada e combate criadouros de mosquitos perto de residências.
+* **Link Direto da Matéria Oficial:** [camaramatao.sp.gov.br - Notícia 9035](https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9035/chuvas-e-calor-acendem-alerta-e-vereador-cobra-acoes-preventivas-contra-a-dengue/)
 
 ---
 
-### 5. Adequação de Cargos no Concurso Público Municipal
+### 5. Adequação de Cargos e Reconhecimento da Educação Municipal
 * **Data:** 30/10/2026
 * **Tema:** Educação & Serviço Público
 * **Status:** `Aprovado`
-* **Tradução Cidadã:** Deliberação sobre o quadro de vagas do Concurso Público da Prefeitura de Matão, criando cargos para professores de apoio pedagógico, monitores de creches municipais e agentes comunitários de saúde.
-* **Impacto no Cotidiano:** Mais profissionais dedicados ao cuidado e inclusão nas escolas e ampliação do acompanhamento preventivo de saúde nas famílias.
-* **Link Oficial:** [camaramatao.sp.gov.br](https://www.camaramatao.sp.gov.br)
+* **Tradução Cidadã:** Deliberação sobre o quadro de vagas do Concurso Público da Prefeitura de Matão e entrega do Certificado Educador Paulo Freire reconhecendo professores de destaque da rede pública municipal.
+* **Impacto no Cotidiano:** Mais profissionais dedicados ao cuidado e inclusão nas escolas e valorização dos docentes do município.
+* **Link Direto da Matéria Oficial:** [camaramatao.sp.gov.br - Notícia 9044](https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9044/certificado-educador-paulo-freire-reconhece-tres-professores-da-rede-municipal/)
 
 ---
 
-### 6. Cronograma de Castração e Atendimento do Castramóvel nos Bairros
+### 6. Dezembro Caramelo: Adoção e Castração Gratuita nos Bairros
 * **Data:** 31/10/2026
-* **Tema:** Saúde & Causa Animal
+* **Tema:** Causa Animal & Saúde
 * **Status:** `Em Votação`
-* **Tradução Cidadã:** Solicitação de publicação das rotas e datas do serviço municipal itinerante de castração gratuita para cães e gatos nos bairros da periferia de Matão.
-* **Impacto no Cotidiano:** Facilita o acesso de tutores de baixa renda e protetores independentes ao controle reprodutivo e cuidado animal sem custo de transporte.
-* **Link Oficial:** [camaramatao.sp.gov.br](https://www.camaramatao.sp.gov.br)
+* **Tradução Cidadã:** Projeto Dezembro Caramelo que visa incentivar a adoção de animais sem raça definida e organizar mutirões de castração gratuita nos bairros afastados de Matão.
+* **Impacto no Cotidiano:** Acesso gratuito à castração veterinária perto de casa para quem não tem condução para levar o animal até clínicas privadas.
+* **Link Direto da Matéria Oficial:** [camaramatao.sp.gov.br - Notícia 9042](https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9042/dezembro-caramelo-busca-incentivar-adocao-de-animais-sem-raca-definida/)
 
 ---
 
 ## 📢 Como o Coletivo "Vamos Conversar?" Atua
 
-Todas as semanas, transformamos essas atas em debates na **Casa Pipa** e nas praças públicas de Matão. Para acompanhar ao vivo ou participar da elaboração de novas cobranças populares:
+Todas as semanas, transformamos essas atas e matérias em debates na **Casa Pipa** e nas praças públicas de Matão.
 - **Site Oficial:** [http://localhost:3000](http://localhost:3000)
 - **WhatsApp da Comunidade:** Aberto para novos moradores de todos os bairros.
