@@ -3,14 +3,14 @@ import { CamaraPauta, ClubeLivro, EventoComunitario } from "./types";
 export const mockCamaraPautas: CamaraPauta[] = [
   {
     id: "camara-01",
-    titulo: "Repasse Financeiro e Emendas ao Hospital Carlos Fernando Malzoni",
+    titulo: "Saúde da Mulher: Cobrança da Lei da Mamografia em até 30 Dias nas UBSs",
     data: "2026-10-27",
     tema: "Saúde",
     resumo:
-      "Aprovado em plenário o repasse complementar e destinação de emendas parlamentares impositivas para custeio do Hospital de Matão (Santa Casa). A medida visa garantir a compra de insumos cirúrgicos e a manutenção dos leitos de UTI, diminuindo o tempo de espera no Pronto-Socorro para moradores do município.",
+      "Por meio da Indicação nº 637/2026, a vereadora Ana Mondini cobrou que a Prefeitura e as UBSs façam cumprir a Lei Municipal nº 5.729/2023. A legislação garante a realização de mamografia pelo SUS em até 30 dias e consulta com especialista em 15 dias. A parlamentar apontou uma contradição: enquanto a superintendência do Hospital de Matão informa que há vagas ociosas para exames, mulheres nos postos de saúde relatam que não conseguem agendar por desconhecimento da lei por parte das unidades.",
     status: "Aprovado",
     impactoDireto:
-      "Garante recursos para manter cirurgias eletivas e reduzir a fila de espera na triagem de emergência.",
+      "Mulheres a partir de 35 anos têm direito legal de realizar o exame em no máximo 30 dias na rede municipal de Matão, com prioridade ginecológica em até 5 dias em caso de suspeita.",
     linkOficial:
       "https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9033/vereadora-cobra-divulgacao-da-lei-que-garante-mamografia-em-ate-30-dias/",
   },

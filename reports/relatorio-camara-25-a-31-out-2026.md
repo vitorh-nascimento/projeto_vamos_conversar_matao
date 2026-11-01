@@ -2,14 +2,14 @@
 **Período:** 25 de Outubro a 31 de Outubro de 2026  
 **Coletivo Comunitário:** Vamos Conversar? — Matão/SP  
 **Sessão de Referência:** 37ª Sessão Ordinária (realizada em 27/10/2026) e Tramitações Semanais  
-**Status no Notion:** ✅ Publicado e Sincronizado ao Vivo com Links Diretos Oficiais
+**Status no Notion:** ✅ Publicado e Sincronizado ao Vivo com Rigor Factual
 
 ---
 
 ## 📌 Resumo Executivo da Semana
 
 Durante a última semana de outubro de 2026, a Câmara Municipal de Matão concentrou suas deliberações em quatro eixos críticos para a população trabalhadora e jovem do município:
-1. **Saúde Pública e Hospital de Matão:** Garantia de repasses financeiros e emendas impositivas para insumos cirúrgicos e leitos de UTI na Santa Casa (Hospital Carlos Fernando Malzoni) e cobrança de cumprimento da lei da mamografia em 30 dias.
+1. **Saúde da Mulher & Prevenção:** Cobrança de cumprimento da Lei Municipal nº 5.729/2023 (Indicação nº 637/2026), que garante a realização de mamografia pelo SUS em no máximo 30 dias na rede municipal de Matão.
 2. **Transporte Coletivo Urbano:** Cobrança sobre atrasos e cortes de linhas de ônibus aos fins de semana nos bairros Paraíso, Silveira e Vila Santa Cruz.
 3. **Prevenção a Enchentes & Dengue:** Medidas preventivas emergenciais no Córrego São Lourenço e ações contra a proliferação da dengue com as chuvas e calor.
 4. **Educação e Causa Animal:** Reconhecimento a professores da rede municipal (Prêmio Paulo Freire) e projeto Dezembro Caramelo de incentivo à adoção e castração.
@@ -18,12 +18,12 @@ Durante a última semana de outubro de 2026, a Câmara Municipal de Matão conce
 
 ## 🏛️ Pautas Detalhadas & Links Diretos das Matérias Oficiais
 
-### 1. Repasse Financeiro e Emendas ao Hospital Carlos Fernando Malzoni
-* **Data da Sessão:** 27/10/2026 (37ª Sessão Ordinária)
+### 1. Saúde da Mulher: Cobrança da Lei da Mamografia em até 30 Dias nas UBSs
+* **Data da Sessão:** 27/10/2026 (Indicação nº 637/2026 - Autora: Ver. Ana Mondini)
 * **Tema:** Saúde
 * **Status:** `Aprovado`
-* **Tradução Cidadã:** Aprovado o repasse financeiro complementar e destinação de emendas impositivas dos vereadores para o Hospital Carlos Fernando Malzoni. A verba assegura a compra de insumos cirúrgicos, medicamentos e custeio dos leitos de UTI do SUS.
-* **Impacto no Cotidiano:** Ajuda a manter cirurgias eletivas ativas e diminui o tempo de espera no Pronto-Socorro para quem depende da rede pública.
+* **Tradução Cidadã:** A vereadora Ana Mondini cobrou da Secretaria Municipal de Saúde a ampla divulgação da Lei Municipal nº 5.729/2023 nas Unidades Básicas de Saúde (UBS) e equipes de Saúde da Família. A lei assegura a realização da mamografia em até 30 dias e consulta com especialista em até 15 dias. A parlamentar apontou uma contradição real: segundo a superintendência do Hospital de Matão, sobram cotas de exames, mas mulheres nos postos relatam dificuldades para agendar porque a lei ainda é desconhecida pelas equipes da ponta.
+* **Impacto no Cotidiano:** Mulheres a partir dos 35 anos têm direito legal expresso de realizar o exame em até 30 dias na rede de Matão, além de prioridade de atendimento ginecológico em até 5 dias em caso de suspeita.
 * **Link Direto da Matéria Oficial:** [camaramatao.sp.gov.br - Notícia 9033](https://www.camaramatao.sp.gov.br/portal/noticias/0/3/9033/vereadora-cobra-divulgacao-da-lei-que-garante-mamografia-em-ate-30-dias/)
 
 ---
