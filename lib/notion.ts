@@ -12,10 +12,10 @@ import {
 } from "./mock-data";
 
 // Inicialização opcional do Notion Client
-const notionApiKey = process.env.NOTION_API_KEY;
-const camaraDbId = process.env.NOTION_DATABASE_CAMARA_ID;
-const livrosDbId = process.env.NOTION_DATABASE_LIVROS_ID;
-const eventosDbId = process.env.NOTION_DATABASE_EVENTOS_ID;
+const notionApiKey = process.env.NOTION_API_KEY?.trim();
+const camaraDbId = process.env.NOTION_DATABASE_CAMARA_ID?.trim();
+const livrosDbId = process.env.NOTION_DATABASE_LIVROS_ID?.trim();
+const eventosDbId = process.env.NOTION_DATABASE_EVENTOS_ID?.trim();
 
 const notionClient = notionApiKey ? new Client({ auth: notionApiKey }) : null;
 
@@ -87,43 +87,51 @@ export async function getCamaraPautas(): Promise<CamaraPauta[]> {
   }
 
   try {
+    // Consulta sem sort obrigatório para evitar erros caso a coluna 'Data' ainda não tenha sido criada
     const response = await notionClient.databases.query({
       database_id: camaraDbId,
-      sorts: [
-        {
-          property: "Data",
-          direction: "descending",
-        },
-      ],
     });
 
     if (!response.results || response.results.length === 0) {
       return mockCamaraPautas;
     }
 
-    const pautas: CamaraPauta[] = response.results.map((page: any) => {
-      const props = page.properties || {};
-      const titulo = getTitle(props.Titulo) || "Pauta sem título";
-      const data = getDate(props.Data) || new Date().toISOString().split("T")[0];
-      const tema = getSelect(props.Tema) || "Geral";
-      const resumo =
-        getRichText(props.Resumo) ||
-        "Resumo didático em formulação pela comissão comunitária.";
-      const status = getSelect(props.Status) || "Em Votação";
-      const linkOficial = getUrl(props.LinkOficial) || "https://www.camaramatao.sp.gov.br";
+    const pautas: CamaraPauta[] = response.results
+      .map((page: any) => {
+        const props = page.properties || {};
+        const titulo = getTitle(props.Titulo || props.Name || props.title);
+        
+        // Se a linha no Notion estiver totalmente vazia (sem título), ignoramos
+        if (!titulo) return null;
 
-      return {
-        id: page.id,
-        titulo,
-        data,
-        tema,
-        resumo,
-        status,
-        linkOficial,
-      };
-    });
+        const data =
+          getDate(props.Data || props.Date || props["Data da Sessão"]) ||
+          page.created_time?.split("T")[0] ||
+          new Date().toISOString().split("T")[0];
 
-    return pautas;
+        const tema = getSelect(props.Tema || props.Tags || props.Categoria) || "Geral";
+        const resumo =
+          getRichText(props.Resumo || props.Descricao) ||
+          "Resumo em elaboração no Notion pelo coletivo.";
+        const status = getSelect(props.Status) || "Em Votação";
+        const linkOficial =
+          getUrl(props.LinkOficial || props.Link) ||
+          "https://www.camaramatao.sp.gov.br";
+
+        return {
+          id: page.id,
+          titulo,
+          data,
+          tema,
+          resumo,
+          status,
+          linkOficial,
+        };
+      })
+      .filter((p): p is CamaraPauta => p !== null);
+
+    // Se nenhuma linha válida foi preenchida ainda no Notion, exibe o mock como apoio
+    return pautas.length > 0 ? pautas : mockCamaraPautas;
   } catch (error) {
     console.warn(
       "[Notion CMS] Falha ao consultar Câmara Municipal do Notion. Utilizando dados de contingência (mock).",
@@ -145,29 +153,40 @@ export async function getClubeLivroAtual(): Promise<ClubeLivro> {
   try {
     const response = await notionClient.databases.query({
       database_id: livrosDbId,
-      filter: {
-        property: "CicloAtual",
-        checkbox: {
-          equals: true,
-        },
-      },
-      page_size: 1,
     });
 
-    const page: any = response.results?.[0];
+    if (!response.results || response.results.length === 0) {
+      return mockClubeLivroAtual;
+    }
+
+    // Procura livro marcado como CicloAtual ou o primeiro livro preenchido
+    let page: any = response.results.find((p: any) =>
+      getCheckbox(p.properties?.CicloAtual)
+    );
+    if (!page) {
+      page = response.results.find((p: any) =>
+        getTitle(p.properties?.Livro || p.properties?.Name)
+      );
+    }
+
     if (!page) {
       return mockClubeLivroAtual;
     }
 
     const props = page.properties || {};
-    const livro = getTitle(props.Livro) || "Obra em Leitura";
-    const autor = getRichText(props.Autor) || "Autor Convidado";
+    const livro = getTitle(props.Livro || props.Name);
+    if (!livro) {
+      return mockClubeLivroAtual;
+    }
+
+    const autor = getRichText(props.Autor) || "Autor em definição";
     const cicloAtual = getCheckbox(props.CicloAtual);
     const leituraSugerida =
       getRichText(props.LeituraSugerida) || "Capítulos selecionados do mês";
-    
-    // Tratamento de perguntas norteadoras (podem vir separadas por quebra de linha ou bullet points)
-    const rawPerguntas = getRichText(props.PerguntasNorteadoras) || "";
+
+    // Suporta tanto 'PerguntasNorteadoras' quanto 'PerguntaNorteadoras'
+    const rawPerguntas =
+      getRichText(props.PerguntasNorteadoras || props.PerguntaNorteadoras) || "";
     const perguntasNorteadoras = rawPerguntas
       ? rawPerguntas
           .split("\n")
@@ -216,44 +235,44 @@ export async function getEventosComunitarios(): Promise<EventoComunitario[]> {
   try {
     const response = await notionClient.databases.query({
       database_id: eventosDbId,
-      sorts: [
-        {
-          property: "DataHora",
-          direction: "ascending",
-        },
-      ],
     });
 
     if (!response.results || response.results.length === 0) {
       return mockEventosComunitarios;
     }
 
-    const eventos: EventoComunitario[] = response.results.map((page: any) => {
-      const props = page.properties || {};
-      const nome = getTitle(props.Nome) || "Ação Coletiva";
-      const local = getRichText(props.Local) || "Matão - SP";
-      const dataHora = getDate(props.DataHora) || "A definir";
-      const categoria = getSelect(props.Categoria) || "Roda de Conversa";
-      const linkInscricao =
-        getUrl(props.LinkInscricao) ||
-        process.env.NEXT_PUBLIC_WHATSAPP_URL ||
-        "https://chat.whatsapp.com/invite-vamos-conversar-matao";
+    const eventos: EventoComunitario[] = response.results
+      .map((page: any) => {
+        const props = page.properties || {};
+        const nome = getTitle(props.Nome || props.Name);
+        if (!nome) return null;
 
-      return {
-        id: page.id,
-        nome,
-        local,
-        dataHora,
-        categoria,
-        linkInscricao,
-        destaque: categoria.toLowerCase().includes("free fire") || categoria.toLowerCase().includes("campeonato"),
-        tagline: local.toLowerCase().includes("pipa")
-          ? "Atividade confirmada no Espaço Cultural Casa Pipa com entrada franca."
-          : "Atividade aberta no espaço público da cidade de Matão.",
-      };
-    });
+        const local = getRichText(props.Local) || "Matão - SP";
+        const dataHora = getDate(props.DataHora) || "A confirmar no WhatsApp";
+        const categoria = getSelect(props.Categoria) || "Roda de Conversa";
+        const linkInscricao =
+          getUrl(props.LinkInscricao) ||
+          process.env.NEXT_PUBLIC_WHATSAPP_URL ||
+          "https://chat.whatsapp.com/invite-vamos-conversar-matao";
 
-    return eventos;
+        return {
+          id: page.id,
+          nome,
+          local,
+          dataHora,
+          categoria,
+          linkInscricao,
+          destaque:
+            categoria.toLowerCase().includes("free fire") ||
+            categoria.toLowerCase().includes("campeonato"),
+          tagline: local.toLowerCase().includes("pipa")
+            ? "Atividade confirmada no Espaço Cultural Casa Pipa com entrada franca."
+            : "Atividade aberta no espaço público da cidade de Matão.",
+        };
+      })
+      .filter((e): e is EventoComunitario => e !== null);
+
+    return eventos.length > 0 ? eventos : mockEventosComunitarios;
   } catch (error) {
     console.warn(
       "[Notion CMS] Falha ao consultar Eventos do Notion. Utilizando dados de contingência (mock).",
