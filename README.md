@@ -54,6 +54,16 @@ Para sincronizar suas pautas e eventos diretamente pelo Notion, crie três banco
 | `Categoria` | **Select** | *Clube do Livro*, *Roda de Conversa*, *Campeonato/Cultura Jovem* |
 | `LinkInscricao` | **URL** | Link para grupo do WhatsApp ou formulário |
 
+### 4. Tabela de Sugestões da Comunidade (`NOTION_DATABASE_SUGESTOES_ID`)
+| Propriedade | Tipo no Notion | Descrição / Exemplo |
+| :--- | :--- | :--- |
+| `Titulo` | **Title** | Título formatado (ex: *[Vila Santa Cruz] Ônibus nos fins de semana*) |
+| `Bairro` | **Rich Text** ou **Select** | Bairro do morador em Matão (ex: *Paraíso*, *Silveira*, *Centro*) |
+| `Mensagem` | **Rich Text** | Relato detalhado do morador ou indicação do livro |
+| `Tipo` | **Select** | *Pauta Câmara* ou *Clube do Livro* |
+| `Status` | **Select** | *Novo*, *Em Análise*, *Atendido* |
+| `Data` | **Date** | Data em que a sugestão foi enviada |
+
 ---
 
 ## ⚙️ Variáveis de Ambiente (`.env.local`)
@@ -72,9 +82,10 @@ NOTION_API_KEY=secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 NOTION_DATABASE_CAMARA_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 NOTION_DATABASE_LIVROS_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 NOTION_DATABASE_EVENTOS_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+NOTION_DATABASE_SUGESTOES_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 # Links de engajamento da comunidade de Matão
-NEXT_PUBLIC_WHATSAPP_URL=https://chat.whatsapp.com/invite-vamos-conversar-matao
+NEXT_PUBLIC_WHATSAPP_URL=https://chat.whatsapp.com/BI41fpXjFJ79IrVGn5u9cm
 NEXT_PUBLIC_INSTAGRAM_URL=https://instagram.com/vamosconversar.matao
 ```
 

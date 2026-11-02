@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2 } from "lucide-react";
+import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 
 interface ModalParticiparProps {
   isOpen: boolean;
@@ -19,11 +19,14 @@ export default function ModalParticipar({
   const [bairro, setBairro] = useState("");
   const [livroSugestao, setLivroSugestao] = useState("");
   const [autorSugestao, setAutorSugestao] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [enviadoSucesso, setEnviadoSucesso] = useState(false);
+  const [mensagemSucesso, setMensagemSucesso] = useState("");
 
   useEffect(() => {
     setActiveTab(defaultTab);
     setEnviadoSucesso(false);
+    setIsSubmitting(false);
   }, [defaultTab, isOpen]);
 
   useEffect(() => {
@@ -46,33 +49,80 @@ export default function ModalParticipar({
 
   const whatsappLink =
     process.env.NEXT_PUBLIC_WHATSAPP_URL ||
-    "https://chat.whatsapp.com/invite-vamos-conversar-matao";
+    "https://chat.whatsapp.com/BI41fpXjFJ79IrVGn5u9cm";
 
   const instagramLink =
     process.env.NEXT_PUBLIC_INSTAGRAM_URL ||
     "https://instagram.com/vamosconversar.matao";
 
-  const handleEnviarPauta = (e: React.FormEvent) => {
+  const handleEnviarPauta = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pautaTexto.trim()) return;
+    if (!pautaTexto.trim() || isSubmitting) return;
 
-    // Redireciona com mensagem pré-formatada para o WhatsApp
-    const msg = encodeURIComponent(
-      `Olá, Coletivo Vamos Conversar! Sou morador do bairro ${bairro || "Matão"} e gostaria de sugerir esta pauta/fiscalização para a Câmara:\n\n"${pautaTexto}"`
-    );
-    window.open(`https://wa.me/?text=${msg}`, "_blank");
-    setEnviadoSucesso(true);
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/sugerir-pauta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tipo: "pauta",
+          bairro: bairro.trim(),
+          texto: pautaTexto.trim(),
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        setEnviadoSucesso(true);
+        setMensagemSucesso(
+          "Pauta registrada com sucesso na caixa de entrada do coletivo! Ela será analisada pela comissão para virar cobrança e debate na cidade."
+        );
+        setPautaTexto("");
+        setBairro("");
+      } else {
+        alert(data.error || "Erro ao registrar a pauta. Tente novamente.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Não foi possível enviar no momento. Verifique sua conexão.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleEnviarLivro = (e: React.FormEvent) => {
+  const handleEnviarLivro = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!livroSugestao.trim()) return;
+    if (!livroSugestao.trim() || isSubmitting) return;
 
-    const msg = encodeURIComponent(
-      `Olá! Gostaria de indicar um livro para as próximas leituras do Clube do Livro (Casa Pipa):\n\nObra: ${livroSugestao}\nAutor: ${autorSugestao || "Não especificado"}`
-    );
-    window.open(`https://wa.me/?text=${msg}`, "_blank");
-    setEnviadoSucesso(true);
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/sugerir-pauta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tipo: "livro",
+          livro: livroSugestao.trim(),
+          autor: autorSugestao.trim(),
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        setEnviadoSucesso(true);
+        setMensagemSucesso(
+          `A indicação de "${livroSugestao}" foi salva com sucesso e enviada para a curadoria do Clube do Livro da Casa Pipa!`
+        );
+        setLivroSugestao("");
+        setAutorSugestao("");
+      } else {
+        alert(data.error || "Erro ao registrar o livro.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Erro ao enviar a indicação. Tente novamente.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -217,107 +267,173 @@ export default function ModalParticipar({
 
         {/* Conteúdo Aba 2: Sugerir Pauta */}
         {activeTab === "pauta" && (
-          <form onSubmit={handleEnviarPauta} className="space-y-4">
-            <p className="text-sm text-zinc-300">
-              Qual problema no seu bairro ou na cidade precisa ser debatido e cobrado dos vereadores?
-            </p>
-
-            <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                Seu Bairro (Matão - SP)
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: Vila Santa Cruz, Paraíso, Silveira, Centro..."
-                value={bairro}
-                onChange={(e) => setBairro(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                O que está acontecendo?
-              </label>
-              <textarea
-                rows={3}
-                required
-                placeholder="Descreva a situação (ex: falta de ônibus nos domingos, iluminação na praça, falta de médico no posto...)"
-                value={pautaTexto}
-                onChange={(e) => setPautaTexto(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
-              />
-            </div>
-
+          <div>
             {enviadoSucesso ? (
-              <div className="flex items-center gap-2 p-3 bg-emerald-950/40 border border-emerald-600/40 rounded-lg text-emerald-300 text-sm">
-                <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
-                <span>Mensagem preparada! Abrindo o canal para envio...</span>
+              <div className="space-y-5 animate-in fade-in duration-200">
+                <div className="p-4 bg-emerald-950/40 border border-emerald-600/50 rounded-xl text-emerald-300 text-sm space-y-2">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                    <span>Pauta Recebida no Sistema Comunitário!</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {mensagemSucesso}
+                  </p>
+                </div>
+
+                <div className="p-4 bg-[#181818] border border-[#282828] rounded-xl text-xs text-zinc-400 space-y-3">
+                  <p>
+                    Quer acompanhar a apuração desta cobrança de perto ou trocar uma ideia com os outros moradores de Matão?
+                  </p>
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold text-xs"
+                  >
+                    <span>Entrar no Grupo de WhatsApp da Comunidade</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
+                <button
+                  onClick={() => setEnviadoSucesso(false)}
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#222222] hover:bg-[#2c2c2c] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  Enviar Outra Sugestão
+                </button>
               </div>
             ) : (
-              <button
-                type="submit"
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-manifesto hover:bg-manifesto-hover text-white font-semibold rounded-lg transition-colors text-sm"
-              >
-                <Send className="w-4 h-4" />
-                Enviar Pauta para a Comissão Popular
-              </button>
+              <form onSubmit={handleEnviarPauta} className="space-y-4">
+                <p className="text-sm text-zinc-300">
+                  Qual problema no seu bairro ou na cidade precisa ser debatido e cobrado dos vereadores?
+                </p>
+
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    Seu Bairro (Matão - SP)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Vila Santa Cruz, Paraíso, Silveira, Centro..."
+                    value={bairro}
+                    onChange={(e) => setBairro(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    O que está acontecendo?
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Descreva a situação (ex: falta de ônibus nos domingos, iluminação na praça, falta de médico no posto...)"
+                    value={pautaTexto}
+                    onChange={(e) => setPautaTexto(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-manifesto hover:bg-manifesto-hover disabled:opacity-60 text-white font-semibold rounded-lg transition-colors text-sm shadow-md shadow-manifesto/20"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Gravando no Sistema do Coletivo...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Registrar Pauta na Caixa de Entrada</span>
+                    </>
+                  )}
+                </button>
+              </form>
             )}
-          </form>
+          </div>
         )}
 
         {/* Conteúdo Aba 3: Indicar Livro */}
         {activeTab === "livro" && (
-          <form onSubmit={handleEnviarLivro} className="space-y-4">
-            <p className="text-sm text-zinc-300">
-              Quer sugerir uma leitura para as próximas rodas do Clube do Livro na Casa Pipa?
-            </p>
-
-            <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                Título do Livro
-              </label>
-              <input
-                type="text"
-                required
-                placeholder="Ex: Quarto de Despejo, Pedagogia do Oprimido..."
-                value={livroSugestao}
-                onChange={(e) => setLivroSugestao(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                Autor(a)
-              </label>
-              <input
-                type="text"
-                placeholder="Ex: Carolina Maria de Jesus, Paulo Freire..."
-                value={autorSugestao}
-                onChange={(e) => setAutorSugestao(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
-              />
-            </div>
-
+          <div>
             {enviadoSucesso ? (
-              <div className="flex items-center gap-2 p-3 bg-emerald-950/40 border border-emerald-600/40 rounded-lg text-emerald-300 text-sm">
-                <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
-                <span>Sugestão encaminhada com sucesso!</span>
+              <div className="space-y-5 animate-in fade-in duration-200">
+                <div className="p-4 bg-emerald-950/40 border border-emerald-600/50 rounded-xl text-emerald-300 text-sm space-y-2">
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                    <span>Indicação Gravada com Sucesso!</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {mensagemSucesso}
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setEnviadoSucesso(false)}
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#222222] hover:bg-[#2c2c2c] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  Indicar Outro Livro
+                </button>
               </div>
             ) : (
-              <button
-                type="submit"
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-manifesto hover:bg-manifesto-hover text-white font-semibold rounded-lg transition-colors text-sm"
-              >
-                <BookOpen className="w-4 h-4" />
-                Sugerir para a Curadoria do Clube
-              </button>
+              <form onSubmit={handleEnviarLivro} className="space-y-4">
+                <p className="text-sm text-zinc-300">
+                  Quer sugerir uma leitura para as próximas rodas do Clube do Livro na Casa Pipa?
+                </p>
+
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    Título do Livro
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ex: Quarto de Despejo, Pedagogia do Oprimido..."
+                    value={livroSugestao}
+                    onChange={(e) => setLivroSugestao(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    Autor(a)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: Carolina Maria de Jesus, Paulo Freire..."
+                    value={autorSugestao}
+                    onChange={(e) => setAutorSugestao(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-manifesto hover:bg-manifesto-hover disabled:opacity-60 text-white font-semibold rounded-lg transition-colors text-sm shadow-md shadow-manifesto/20"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Cadastrando Livro...</span>
+                    </>
+                  ) : (
+                    <>
+                      <BookOpen className="w-4 h-4" />
+                      <span>Sugerir para a Curadoria do Clube</span>
+                    </>
+                  )}
+                </button>
+              </form>
             )}
-          </form>
+          </div>
         )}
       </div>
     </div>
   );
 }
-
