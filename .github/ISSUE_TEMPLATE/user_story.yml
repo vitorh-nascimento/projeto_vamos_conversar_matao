@@ -1,0 +1,39 @@
+name: 'História de Usuário (User Story)'
+description: 'Proposta de nova funcionalidade ou melhoria cívica para o Vamos Conversar?'
+title: '[US]: '
+labels: ['enhancement', 'user-story']
+assignees: ''
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 📖 Modelo de História de Usuário (Padrão Ágil / Cívico)
+  - type: textarea
+    id: user_story
+    attributes:
+      label: Como / Quero / Para que
+      description: Escreva a declaração da história de usuário
+      placeholder: |
+        - **Como** [tipo de morador/usuário em Matão]
+        - **Quero** [funcionalidade ou ação desejada]
+        - **Para que** [benefício real alcançado]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Critérios de Aceite (BDD)
+      description: Liste os critérios de verificação para saber que a história foi concluída
+      placeholder: |
+        - [ ] Dado que... Quando... Então...
+    validations:
+      required: true
+  - type: textarea
+    id: notion_integration
+    attributes:
+      label: Integração com o Notion CMS
+      description: Quais propriedades ou bancos de dados serão afetados?
+      placeholder: |
+        - Banco: NOTION_DATABASE_...
+        - Propriedades necessárias: Titulo, Data, Status...
