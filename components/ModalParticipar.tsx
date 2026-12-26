@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
+import { BAIRROS, BAIRRO_NAO_INFORMADO } from "@/lib/bairros";
+import { LIMITES } from "@/lib/sugestao";
 
 interface ModalParticiparProps {
   isOpen: boolean;
@@ -16,7 +18,7 @@ export default function ModalParticipar({
 }: ModalParticiparProps) {
   const [activeTab, setActiveTab] = useState<"whatsapp" | "pauta" | "livro">(defaultTab);
   const [pautaTexto, setPautaTexto] = useState("");
-  const [bairro, setBairro] = useState("");
+  const [bairro, setBairro] = useState<string>(BAIRRO_NAO_INFORMADO);
   const [livroSugestao, setLivroSugestao] = useState("");
   const [autorSugestao, setAutorSugestao] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -69,7 +71,7 @@ export default function ModalParticipar({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tipo: "pauta",
-          bairro: bairro.trim(),
+          bairro,
           texto: pautaTexto.trim(),
         }),
       });
@@ -81,7 +83,7 @@ export default function ModalParticipar({
           "Pauta registrada com sucesso na caixa de entrada do coletivo! Ela será analisada pela comissão para virar cobrança e debate na cidade."
         );
         setPautaTexto("");
-        setBairro("");
+        setBairro(BAIRRO_NAO_INFORMADO);
       } else {
         alert(data.error || "Erro ao registrar a pauta. Tente novamente.");
       }
@@ -312,30 +314,40 @@ export default function ModalParticipar({
                 </p>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                  <label htmlFor="sugestao-bairro" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                     Seu Bairro (Matão - SP)
                   </label>
-                  <input
-                    type="text"
-                    placeholder="Ex: Vila Santa Cruz, Paraíso, Silveira, Centro..."
+                  <select
+                    id="sugestao-bairro"
                     value={bairro}
                     onChange={(e) => setBairro(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
-                  />
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
+                  >
+                    <option>{BAIRRO_NAO_INFORMADO}</option>
+                    {BAIRROS.map((nome) => (
+                      <option key={nome}>{nome}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                  <label htmlFor="sugestao-texto" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                     O que está acontecendo?
                   </label>
                   <textarea
+                    id="sugestao-texto"
                     rows={3}
                     required
+                    maxLength={LIMITES.texto}
+                    aria-describedby="sugestao-texto-limite"
                     placeholder="Descreva a situação (ex: falta de ônibus nos domingos, iluminação na praça, falta de médico no posto...)"
                     value={pautaTexto}
                     onChange={(e) => setPautaTexto(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
                   />
+                  <p id="sugestao-texto-limite" className="mt-1 text-right text-xs text-zinc-400">
+                    {pautaTexto.length} de {LIMITES.texto} caracteres
+                  </p>
                 </div>
 
                 <button
@@ -389,12 +401,14 @@ export default function ModalParticipar({
                 </p>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                    Título do Livro
+                  <label htmlFor="sugestao-livro" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    Título do Livro (até {LIMITES.livro} caracteres)
                   </label>
                   <input
+                    id="sugestao-livro"
                     type="text"
                     required
+                    maxLength={LIMITES.livro}
                     placeholder="Ex: Quarto de Despejo, Pedagogia do Oprimido..."
                     value={livroSugestao}
                     onChange={(e) => setLivroSugestao(e.target.value)}
@@ -403,10 +417,12 @@ export default function ModalParticipar({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                    Autor(a)
+                  <label htmlFor="sugestao-autor" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    Autor(a) (até {LIMITES.autor} caracteres)
                   </label>
                   <input
+                    id="sugestao-autor"
+                    maxLength={LIMITES.autor}
                     type="text"
                     placeholder="Ex: Carolina Maria de Jesus, Paulo Freire..."
                     value={autorSugestao}

@@ -123,6 +123,17 @@ npm test   # usa um Notion simulado e o Microsoft Edge instalado
 
 ---
 
+## 🛡️ Limite de Envios em `/api/sugerir-pauta`
+
+O código aceita até 10 envios por IP a cada 10 minutos, mas essa contagem fica na memória de cada instância. Para valer entre as instâncias da Vercel, crie no painel do projeto uma regra em **Firewall > Configure > New Rule** (disponível em todos os planos):
+
+- **If:** `Request Path` igual a `/api/sugerir-pauta`
+- **Then:** `Rate Limit`, janela fixa de 600 segundos, 10 pedidos, chave `IP`, resposta `429`
+
+A lista de bairros fica em `lib/bairros.ts`.
+
+---
+
 ## ⚡ Revalidação Sob Demanda (Webhook Notion)
 
 Para atualizar a página inicial sem esperar o ciclo de 1 hora do ISR:

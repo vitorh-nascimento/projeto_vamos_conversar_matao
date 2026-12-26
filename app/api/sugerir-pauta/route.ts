@@ -1,43 +1,54 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Client } from "@notionhq/client";
 import fs from "fs";
 import path from "path";
+import { excedeuLimite, ipDoPedido, LIMITE_JANELA_S } from "@/lib/limite-envios";
+import { criarNotion } from "@/lib/notion-client";
+import { TAMANHO_MAXIMO_CORPO, validarSugestao } from "@/lib/sugestao";
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { tipo, bairro, texto, livro, autor } = body;
+    const validacao = validarSugestao(await lerCorpo(request));
+    if ("erro" in validacao) {
+      return NextResponse.json({ error: validacao.erro }, { status: 400 });
+    }
+    const sugestao = validacao.dados;
 
-    if (!texto && !livro) {
+    if (excedeuLimite(ipDoPedido(request.headers))) {
       return NextResponse.json(
-        { error: "O texto da pauta ou o nome do livro é obrigatório." },
-        { status: 400 }
+        { error: "Muitos envios em pouco tempo. Aguarde alguns minutos e tente de novo." },
+        { status: 429, headers: { "Retry-After": String(LIMITE_JANELA_S) } }
       );
     }
 
-    const notionApiKey = process.env.NOTION_API_KEY?.trim();
+    const notion = criarNotion();
     const sugestoesDbId = process.env.NOTION_DATABASE_SUGESTOES_ID?.trim();
 
-    const timestamp = new Date().toISOString();
-    const hojeData = timestamp.split("T")[0];
+    const agora = new Date();
+    const timestamp = agora.toISOString();
+    const fuso = { timeZone: "America/Sao_Paulo" };
+    const hojeData = agora.toLocaleDateString("en-CA", fuso);
+    const enviadoEm = `Enviado em: ${agora.toLocaleString("pt-BR", fuso)}`;
 
     // Monta o resumo e título da sugestão
-    let tituloFormatado = "";
-    let mensagemFormatada = "";
-    let tipoFormatado = tipo === "livro" ? "Clube do Livro" : "Pauta Câmara";
+    let tituloFormatado: string;
+    let mensagemFormatada: string;
+    let bairro: string | undefined;
+    const tipoFormatado = sugestao.tipo === "livro" ? "Clube do Livro" : "Pauta Câmara";
 
-    if (tipo === "livro") {
+    if (sugestao.tipo === "livro") {
+      const { livro, autor } = sugestao;
       tituloFormatado = `[Indicação Livro] ${livro}${autor ? ` - ${autor}` : ""}`;
-      mensagemFormatada = `Obra: ${livro}\nAutor: ${autor || "Não especificado"}\nEnviado em: ${new Date().toLocaleString("pt-BR")}`;
+      mensagemFormatada = `Obra: ${livro}\nAutor: ${autor || "Não especificado"}\n${enviadoEm}`;
     } else {
-      tituloFormatado = `[${bairro ? bairro.trim() : "Geral - Matão"}] ${texto.slice(0, 50)}${texto.length > 50 ? "..." : ""}`;
-      mensagemFormatada = `Bairro: ${bairro || "Não informado"}\n\nRelato do Cidadão:\n"${texto}"\n\nEnviado em: ${new Date().toLocaleString("pt-BR")}`;
+      bairro = sugestao.bairro;
+      const letras = Array.from(sugestao.texto);
+      const resumo = letras.slice(0, 50).join("") + (letras.length > 50 ? "..." : "");
+      tituloFormatado = `[${bairro}] ${resumo}`;
+      mensagemFormatada = `Bairro: ${bairro}\n\nRelato do Cidadão:\n"${sugestao.texto}"\n\n${enviadoEm}`;
     }
 
     // Se a tabela do Notion estiver configurada, insere diretamente via Notion SDK
-    if (notionApiKey && sugestoesDbId) {
-      const notion = new Client({ auth: notionApiKey });
-
+    if (notion && sugestoesDbId) {
       try {
         // Obter propriedades existentes da base para mapeamento resiliente
         const dbMeta = await notion.databases.retrieve({ database_id: sugestoesDbId });
@@ -59,10 +70,10 @@ export async function POST(request: NextRequest) {
         );
         if (bairroKey && bairro) {
           if (existingProps[bairroKey].type === "select") {
-            propertiesPayload[bairroKey] = { select: { name: bairro.trim() } };
+            propertiesPayload[bairroKey] = { select: { name: bairro } };
           } else if (existingProps[bairroKey].type === "rich_text") {
             propertiesPayload[bairroKey] = {
-              rich_text: [{ text: { content: bairro.trim() } }],
+              rich_text: [{ text: { content: bairro } }],
             };
           }
         }
@@ -70,10 +81,8 @@ export async function POST(request: NextRequest) {
         // Mensagem / Descrição (se existir coluna)
         const msgKey = Object.keys(existingProps).find(
           (k) =>
-            k.toLowerCase() === "mensagem" ||
-            k.toLowerCase() === "descricao" ||
-            k.toLowerCase() === "relato" ||
-            k.toLowerCase() === "texto"
+            existingProps[k].type === "rich_text" &&
+            ["mensagem", "descricao", "relato", "texto"].includes(k.toLowerCase())
         );
         if (msgKey) {
           propertiesPayload[msgKey] = {
@@ -115,6 +124,12 @@ export async function POST(request: NextRequest) {
         await notion.pages.create({
           parent: { database_id: sugestoesDbId },
           properties: propertiesPayload,
+          // Sem coluna para a mensagem, o relato vai no corpo da página para não se perder.
+          ...(!msgKey && {
+            children: [
+              { paragraph: { rich_text: [{ text: { content: mensagemFormatada } }] } },
+            ],
+          }),
         });
 
         console.log(`[Notion Inbox] Nova sugestão gravada com sucesso: "${tituloFormatado}"`);
@@ -176,5 +191,17 @@ export async function POST(request: NextRequest) {
       { error: "Erro interno ao processar a sugestão." },
       { status: 500 }
     );
+  }
+}
+
+/** Lê o corpo como JSON. Devolve null se for grande demais ou malformado. */
+async function lerCorpo(request: NextRequest): Promise<unknown> {
+  if (Number(request.headers.get("content-length")) > TAMANHO_MAXIMO_CORPO) return null;
+  const texto = await request.text();
+  if (texto.length > TAMANHO_MAXIMO_CORPO) return null;
+  try {
+    return JSON.parse(texto);
+  } catch {
+    return null;
   }
 }
