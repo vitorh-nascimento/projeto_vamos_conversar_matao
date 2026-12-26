@@ -89,6 +89,9 @@ NOTION_DATABASE_SUGESTOES_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 # Links de engajamento da comunidade de Matão
 NEXT_PUBLIC_WHATSAPP_URL=https://chat.whatsapp.com/BI41fpXjFJ79IrVGn5u9cm
 NEXT_PUBLIC_INSTAGRAM_URL=https://instagram.com/vamosconversar.matao
+
+# Segredo exigido por POST /api/revalidate (ex.: openssl rand -hex 32)
+REVALIDATION_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 > **Nota:** Lembre-se de conceder acesso aos bancos de dados à sua integração no Notion (**Connections > Connect to...**).
@@ -138,8 +141,11 @@ A lista de bairros fica em `lib/bairros.ts`.
 
 Para atualizar a página inicial sem esperar o ciclo de 1 hora do ISR:
 ```bash
-curl -X POST "http://localhost:3000/api/revalidate"
+curl -X POST "http://localhost:3000/api/revalidate" \
+  -H "x-revalidation-secret: $REVALIDATION_SECRET"
 ```
+
+A rota exige a variável `REVALIDATION_SECRET` e aceita só `POST`. Sem a variável, ela recusa todas as chamadas (503). Segredo ausente, errado ou enviado no endereço (`?secret=`) recebe 401.
 
 ---
 

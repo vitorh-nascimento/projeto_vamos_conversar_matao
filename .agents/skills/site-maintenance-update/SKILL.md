@@ -18,12 +18,13 @@ Para forçar a atualização imediata assim que você cadastrar uma nova pauta o
 
 ```powershell
 $env:Path = "C:\Program Files\nodejs;" + $env:Path
+# exige a variável REVALIDATION_SECRET, com o mesmo valor do site
 node .agents/skills/site-maintenance-update/scripts/trigger-revalidate.js
 ```
 
 Ou via chamada HTTP direta:
 ```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/revalidate" -Method Post
+Invoke-RestMethod -Uri "http://localhost:3000/api/revalidate" -Method Post -Headers @{ "x-revalidation-secret" = $env:REVALIDATION_SECRET }
 ```
 
 ---

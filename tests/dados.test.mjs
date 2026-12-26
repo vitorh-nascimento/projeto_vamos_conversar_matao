@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { after, before, test } from "node:test";
-import { RAIZ, TELAS, abrirNavegador, atualizarPagina, lerPagina, subirSite } from "./apoio.mjs";
+import { RAIZ, SEGREDO, TELAS, abrirNavegador, atualizarPagina, lerPagina, subirSite } from "./apoio.mjs";
 import { subirNotionFalso } from "./notion-falso.mjs";
 
 // Todos os textos longos dos exemplos, lidos do próprio arquivo.
@@ -24,7 +24,7 @@ const contar = (html, trecho) => semScripts(html).split(trecho).length - 1;
 let notion, site, navegador;
 before(async () => {
   notion = await subirNotionFalso(5220);
-  site = await subirSite({ porta: 5221, env: notion.env });
+  site = await subirSite({ porta: 5221, env: { ...notion.env, REVALIDATION_SECRET: SEGREDO } });
   navegador = await abrirNavegador();
 });
 after(async () => {

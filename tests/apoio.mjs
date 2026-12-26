@@ -20,6 +20,8 @@ export const AMBIENTE_VAZIO = {
   NEXT_TELEMETRY_DISABLED: "1",
 };
 
+export const SEGREDO = "segredo-de-teste";
+
 export async function subirSite({ porta, env = {}, modo = "start" }) {
   const processo = spawn(process.execPath, [NEXT, modo, "-p", String(porta)], {
     cwd: RAIZ,
@@ -48,7 +50,10 @@ export async function subirSite({ porta, env = {}, modo = "start" }) {
 
 /** Atualiza a página inicial, que é estática, e devolve o texto visível no HTML. */
 export async function atualizarPagina(site) {
-  const r = await fetch(`${site.url}/api/revalidate`, { method: "POST" });
+  const r = await fetch(`${site.url}/api/revalidate`, {
+    method: "POST",
+    headers: { "x-revalidation-secret": SEGREDO },
+  });
   if (r.status !== 200) throw new Error(`revalidate respondeu ${r.status}`);
   return lerPagina(site);
 }
