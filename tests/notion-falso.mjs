@@ -65,6 +65,12 @@ const COLUNAS = {
   Data: coluna("date"),
 };
 
+async function lerCorpo(req) {
+  let bruto = "";
+  for await (const parte of req) bruto += parte;
+  return bruto;
+}
+
 /** Recusa textos acima do limite por bloco, como o Notion real. */
 function passaDoLimite(valor) {
   if (Array.isArray(valor)) return valor.some(passaDoLimite);
@@ -74,14 +80,62 @@ function passaDoLimite(valor) {
 }
 
 export async function subirNotionFalso(porta) {
-  const estado = { modo: "completo", consultas: 0, colunas: COLUNAS, criadas: [] };
+  const estado = {
+    modo: "completo",
+    consultas: 0,
+    colunas: COLUNAS,
+    criadas: [],
+    // Limpeza: páginas da base de sugestões e pedidos recebidos. `falhasDe` recebe
+    // "consulta" ou o id da página e devolve { status, espera } para recusar o pedido.
+    sugestoes: [],
+    pedidosLimpeza: [],
+    ignorarFiltro: false,
+    maximoPorConsulta: 100,
+    falhasDe: () => undefined,
+  };
   const servidor = http.createServer(async (req, res) => {
-    const responder = (status, corpo) => {
-      res.writeHead(status, { "Content-Type": "application/json" });
+    const responder = (status, corpo, cabecalhos = {}) => {
+      res.writeHead(status, { "Content-Type": "application/json", ...cabecalhos });
       res.end(JSON.stringify(corpo));
     };
     if (estado.modo === "falha") {
       return responder(503, { object: "error", status: 503, code: "service_unavailable", message: "simulado" });
+    }
+    const recusar = (alvo) => {
+      const falha = estado.falhasDe(alvo);
+      if (!falha) return false;
+      const code = falha.status === 429 ? "rate_limited" : "validation_error";
+      // Como o Notion real pode fazer, a mensagem repete o conteúdo da página.
+      const corpo = { object: "error", status: falha.status, code, message: JSON.stringify(estado.sugestoes[0]) };
+      responder(falha.status, corpo, falha.espera ? { "Retry-After": String(falha.espera) } : {});
+      return true;
+    };
+    if (req.method === "POST" && req.url === "/v1/databases/sugestoes/query") {
+      const pedido = JSON.parse(await lerCorpo(req));
+      estado.pedidosLimpeza.push({ tipo: "consulta", pedido });
+      if (recusar(pedido.start_cursor ? "consulta-seguinte" : "consulta")) return;
+      const antesDe = Date.parse(pedido.filter.created_time.before);
+      const achadas = estado.sugestoes.filter(
+        (p) => !p.in_trash && (estado.ignorarFiltro || Date.parse(p.created_time) < antesDe)
+      );
+      const inicio = Number(pedido.start_cursor ?? 0);
+      const fim = inicio + Math.min(pedido.page_size, estado.maximoPorConsulta);
+      const mais = fim < achadas.length;
+      return responder(200, {
+        object: "list",
+        results: achadas.slice(inicio, fim),
+        has_more: mais,
+        next_cursor: mais ? String(fim) : null,
+      });
+    }
+    const alterada = req.method === "PATCH" && req.url.match(/^\/v1\/pages\/([\w-]+)$/);
+    if (alterada) {
+      const pedido = JSON.parse(await lerCorpo(req));
+      estado.pedidosLimpeza.push({ tipo: "alteracao", id: alterada[1], pedido });
+      if (recusar(alterada[1])) return;
+      const pagina = estado.sugestoes.find((p) => p.id === alterada[1]);
+      Object.assign(pagina, pedido);
+      return responder(200, pagina);
     }
     const consulta = req.url.match(/^\/v1\/databases\/(\w+)\/query$/);
     if (consulta) {
@@ -92,8 +146,7 @@ export async function subirNotionFalso(porta) {
       return responder(200, { object: "database", properties: estado.colunas });
     }
     if (req.method === "POST" && req.url === "/v1/pages") {
-      let bruto = "";
-      for await (const parte of req) bruto += parte;
+      const bruto = await lerCorpo(req);
       const pagina = JSON.parse(bruto);
       // No modo "recusa", a mensagem de erro repete o que foi enviado.
       if (estado.modo === "recusa" || passaDoLimite(pagina)) {
