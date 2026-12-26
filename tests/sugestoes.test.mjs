@@ -189,7 +189,7 @@ for (const tela of TELAS) {
         const aviso = modal.getByRole("region", { name: "Aviso de privacidade" });
         const botao = modal.getByRole("button", { name: enviarBotao });
         await aviso.scrollIntoViewIfNeeded();
-        for (const t of ["Notion", "Responsável", "exclusão", "outras pessoas"]) {
+        for (const t of ["Notion", "lixeira", "Responsável", "exclusão", "outras pessoas"]) {
           assert.ok((await aviso.innerText()).includes(t), t);
         }
         // Rolagem com a roda do mouse, como a pessoa faria.

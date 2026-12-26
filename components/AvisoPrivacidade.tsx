@@ -13,7 +13,8 @@ export default function AvisoPrivacidade() {
       </p>
       <p>
         Usamos o que você enviar para organizar as pautas e as leituras do coletivo. O texto fica
-        guardado no Notion por {PRIVACIDADE.prazo}. Responsável: {PRIVACIDADE.responsavel}.
+        guardado no Notion por {PRIVACIDADE.prazo}. Depois disso, vai para a lixeira do Notion, que o
+        apaga definitivamente mais tarde. Responsável: {PRIVACIDADE.responsavel}.
       </p>
       <p>
         Seu endereço IP fica temporariamente na memória do servidor para evitar envios em excesso.
