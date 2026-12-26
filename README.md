@@ -92,6 +92,10 @@ NEXT_PUBLIC_INSTAGRAM_URL=https://instagram.com/vamosconversar.matao
 
 # Segredo exigido por POST /api/revalidate (ex.: openssl rand -hex 32)
 REVALIDATION_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Limpeza diária das sugestões (ver abaixo)
+CRON_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+LIMPEZA_SUGESTOES_ATIVA=
 ```
 
 > **Nota:** Lembre-se de conceder acesso aos bancos de dados à sua integração no Notion (**Connections > Connect to...**).
@@ -135,7 +139,24 @@ O código aceita até 10 envios por IP a cada 10 minutos, mas essa contagem fica
 
 A lista de bairros fica em `lib/bairros.ts`.
 
-O responsável, o prazo de guarda e o contato do aviso de privacidade ficam em `lib/privacidade.ts`. As sugestões não são apagadas sozinhas: exclua do Notion as que passarem do prazo.
+O responsável, o prazo de guarda e o contato do aviso de privacidade ficam em `lib/privacidade.ts`. O prazo é o mesmo usado pela limpeza diária.
+
+---
+
+## 🧹 Limpeza Diária das Sugestões
+
+A Vercel chama `/api/cron/limpar-sugestoes` uma vez por dia (`vercel.json`), entre 6h e 6h59 UTC (3h em Matão). A rota move para a lixeira do Notion as páginas da base de sugestões criadas há mais dias que `PRAZO_DIAS` (`lib/privacidade.ts`), seja qual for o `Status`. Nenhuma outra base é tocada.
+
+- `CRON_SECRET`: sem ele, a rota recusa todas as chamadas (503). Segredo ausente ou errado recebe 401.
+- `LIMPEZA_SUGESTOES_ATIVA`: só com o valor `1` a rota apaga. Sem isso, ela apenas conta.
+- `?simular=1`: apenas conta, mesmo com a limpeza ativa.
+
+Os logs e a resposta trazem só quantidades e códigos de erro. A lixeira do Notion ainda guarda as páginas por um tempo antes da exclusão definitiva.
+
+```bash
+curl "http://localhost:3000/api/cron/limpar-sugestoes?simular=1" \
+  -H "Authorization: Bearer $CRON_SECRET"
+```
 
 ---
 
