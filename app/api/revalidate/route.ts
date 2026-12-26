@@ -1,6 +1,6 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+import { iguais } from "@/lib/segredo";
 
 /** Atualiza a página inicial. Só POST: o Next.js responde 405 aos outros métodos. */
 export async function POST(request: NextRequest) {
@@ -21,10 +21,4 @@ export async function POST(request: NextRequest) {
     timestamp: new Date().toISOString(),
     message: "Cache da página inicial revalidado com sucesso para dados do Notion CMS.",
   });
-}
-
-/** Compara em tempo constante; o hash iguala os tamanhos. */
-function iguais(a: string, b: string): boolean {
-  const hash = (texto: string) => createHash("sha256").update(texto).digest();
-  return timingSafeEqual(hash(a), hash(b));
 }
