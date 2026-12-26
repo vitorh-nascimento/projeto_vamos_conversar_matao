@@ -132,10 +132,13 @@ npm test   # usa um Notion simulado e o Microsoft Edge instalado
 
 ## 🛡️ Limite de Envios em `/api/sugerir-pauta`
 
-O código aceita até 10 envios por IP a cada 10 minutos, mas essa contagem fica na memória de cada instância. Para valer entre as instâncias da Vercel, crie no painel do projeto uma regra em **Firewall > Configure > New Rule** (disponível em todos os planos):
+O código aceita até 10 envios por IP a cada 10 minutos, mas essa contagem fica na memória de cada instância. Para valer entre as instâncias da Vercel, crie a regra no painel do projeto (disponível em todos os planos):
 
-- **If:** `Request Path` igual a `/api/sugerir-pauta`
-- **Then:** `Rate Limit`, janela fixa de 600 segundos, 10 pedidos, chave `IP`, resposta `429`
+1. **Firewall** > **Configure** > **+ New Rule**. Nome: `limite-sugestoes`.
+2. **If**: `Request Path`, `Equals`, `/api/sugerir-pauta`.
+3. **Then**: `Rate Limit`. Se abrir o aviso de preços, leia e clique em **Continue**.
+4. `Fixed Window`, **Time Window** de 600 segundos, **Request Limit** 10, chave `IP`, ação `Too Many Requests (429)`.
+5. **Save Rule** > **Review Changes** > **Publish**. Sem o **Publish**, a regra não vale.
 
 A lista de bairros fica em `lib/bairros.ts`.
 
@@ -149,6 +152,7 @@ A Vercel chama `/api/cron/limpar-sugestoes` uma vez por dia (`vercel.json`), ent
 
 - `CRON_SECRET`: sem ele, a rota recusa todas as chamadas (503). Segredo ausente ou errado recebe 401.
 - `LIMPEZA_SUGESTOES_ATIVA`: só com o valor `1` a rota apaga. Sem isso, ela apenas conta.
+- A conexão do Notion precisa da permissão **Update content** para mover páginas. A simulação não testa isso.
 - `?simular=1`: apenas conta, mesmo com a limpeza ativa.
 
 Os logs e a resposta trazem só quantidades e códigos de erro. A lixeira do Notion ainda guarda as páginas por um tempo antes da exclusão definitiva.
