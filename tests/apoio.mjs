@@ -11,6 +11,7 @@ export const NEXT = path.join(RAIZ, "node_modules", "next", "dist", "bin", "next
 
 export const AMBIENTE_VAZIO = {
   NOTION_API_KEY: "",
+  NOTION_BASE_URL: "",
   NOTION_DATABASE_CAMARA_ID: "",
   NOTION_DATABASE_LIVROS_ID: "",
   NOTION_DATABASE_EVENTOS_ID: "",
@@ -43,6 +44,18 @@ export async function subirSite({ porta, env = {}, modo = "start" }) {
         processo.kill();
       }),
   };
+}
+
+/** Atualiza a página inicial, que é estática, e devolve o texto visível no HTML. */
+export async function atualizarPagina(site) {
+  const r = await fetch(`${site.url}/api/revalidate`, { method: "POST" });
+  if (r.status !== 200) throw new Error(`revalidate respondeu ${r.status}`);
+  return lerPagina(site);
+}
+
+export async function lerPagina(site) {
+  // React separa textos vizinhos com comentários vazios.
+  return (await (await fetch(site.url)).text()).replaceAll("<!-- -->", "");
 }
 
 export const TELAS = [

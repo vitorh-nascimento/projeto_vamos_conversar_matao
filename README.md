@@ -17,7 +17,7 @@ Esta plataforma web foi desenvolvida com **Next.js (App Router)**, **Tailwind CS
 - **Mobile Ergonomics**: Áreas de clique confortáveis (mínimo de 44x44px), navegação por drawer responsiva, tipografia fluida (`text-3xl sm:text-6xl md:text-7xl`) e zero quebras horizontais de viewport.
 - **Desktop Otimizado**: Grid de 2 a 3 colunas, cards em alto contraste inspirados no layout de fanzines e transparência pública, cards 3D para o livro do mês e mapas com coordenadas geográficas de Matão.
 - **Ultra-Rápido & ISR**: Incremental Static Regeneration com `revalidate = 3600` (revalidação estática horária) e rota para webhook on-demand (`/api/revalidate`), garantindo carregamento instantâneo em conexões móveis 3G/4G.
-- **Fallback Automático (Zero Downtime)**: Caso a integração com o Notion não esteja configurada ou a API fique temporariamente indisponível, a plataforma carrega instantaneamente dados realistas e contextualizados de Matão (`lib/mock-data.ts`).
+- **Sem dados inventados**: Se o Notion não estiver configurado, falhar ou estiver vazio, o site publicado mostra "Sem dados no momento". Os exemplos de `lib/mock-data.ts` aparecem somente em desenvolvimento, sem Notion configurado, e com um aviso.
 
 ---
 
@@ -43,7 +43,9 @@ Para sincronizar suas pautas e eventos diretamente pelo Notion, crie três banco
 | `CicloAtual` | **Checkbox** | Marque `true` para o livro atualmente em debate |
 | `LeituraSugerida` | **Rich Text** | Capítulos da quinzena/mês (ex: *Capítulos 1 e 2*) |
 | `PerguntasNorteadoras` | **Rich Text** | Questões norteadoras separadas por linha para o debate |
-| `DataEncontro` | **Date** | Data e horário do próximo encontro na Casa Pipa |
+| `DataEncontro` | **Date** | Data e horário do próximo encontro |
+| `Local` | **Rich Text** | Opcional. Local do encontro (ex: *Casa Pipa*) |
+| `Sinopse` | **Rich Text** | Opcional. Sinopse do livro |
 
 ### 3. Tabela de Eventos & Ações Comunitárias (`NOTION_DATABASE_EVENTOS_ID`)
 | Propriedade | Tipo no Notion | Descrição / Exemplo |
@@ -110,6 +112,13 @@ Acesse `http://localhost:3000` no seu navegador ou celular.
 ```bash
 npm run build
 npm start
+```
+
+### 4. Verificações
+```bash
+npm run lint
+npm run typecheck
+npm test   # usa um Notion simulado e o Microsoft Edge instalado
 ```
 
 ---

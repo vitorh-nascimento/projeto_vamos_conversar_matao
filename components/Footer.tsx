@@ -3,19 +3,27 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { MessageCircle, Instagram, MapPin, ExternalLink, Heart, Radio, Database } from "lucide-react";
-import { NotionSyncStatus } from "@/lib/types";
+import { SituacaoDados } from "@/lib/types";
 import ModalParticipar from "./ModalParticipar";
 
 interface FooterProps {
-  syncStatus: NotionSyncStatus;
+  situacao: SituacaoDados;
 }
 
-export default function Footer({ syncStatus }: FooterProps) {
+const SITUACOES: Record<SituacaoDados, { texto: string; cor: string }> = {
+  ok: { texto: "Notion CMS: Conectado", cor: "bg-emerald-500" },
+  vazio: { texto: "Notion CMS: Conectado, sem conteúdo", cor: "bg-amber-500" },
+  falha: { texto: "Notion CMS: Falha na consulta", cor: "bg-red-500" },
+  "nao-configurado": { texto: "Notion CMS: Não configurado", cor: "bg-amber-500" },
+  exemplo: { texto: "Dados de exemplo (desenvolvimento)", cor: "bg-amber-500" },
+};
+
+export default function Footer({ situacao }: FooterProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const whatsappLink =
     process.env.NEXT_PUBLIC_WHATSAPP_URL ||
-    "https://chat.whatsapp.com/invite-vamos-conversar-matao";
+    "https://chat.whatsapp.com/BI41fpXjFJ79IrVGn5u9cm";
 
   const instagramLink =
     process.env.NEXT_PUBLIC_INSTAGRAM_URL ||
@@ -135,10 +143,10 @@ export default function Footer({ syncStatus }: FooterProps) {
               <div className="flex items-center gap-2">
                 <Database className="w-3.5 h-3.5 text-manifesto" />
                 <span className="font-mono text-zinc-300">
-                  {syncStatus.isLive ? "Notion CMS: Conectado" : "Notion CMS: Contingência Local"}
+                  {SITUACOES[situacao].texto}
                 </span>
               </div>
-              <span className={`w-2 h-2 rounded-full ${syncStatus.isLive ? "bg-emerald-500" : "bg-amber-500"}`} />
+              <span className={`w-2 h-2 rounded-full ${SITUACOES[situacao].cor}`} />
             </div>
           </div>
 

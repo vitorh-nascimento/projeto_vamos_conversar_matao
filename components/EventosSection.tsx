@@ -3,19 +3,22 @@
 import React, { useState } from "react";
 import { Calendar, MapPin, Gamepad2, Users, Sparkles, ExternalLink, MessageCircle, Star } from "lucide-react";
 import { EventoComunitario } from "@/lib/types";
+import { formatarData } from "@/lib/datas";
+import { AvisoExemplo, SemDados } from "./EstadoDados";
 
 interface EventosSectionProps {
   eventos: EventoComunitario[];
+  exemplo?: boolean;
 }
 
-export default function EventosSection({ eventos }: EventosSectionProps) {
+export default function EventosSection({ eventos, exemplo }: EventosSectionProps) {
   const [localFiltro, setLocalFiltro] = useState<string>("Todos");
 
   const eventosFiltrados =
     localFiltro === "Todos"
       ? eventos
       : eventos.filter((e) =>
-          e.local.toLowerCase().includes(localFiltro.toLowerCase())
+          (e.local ?? "").toLowerCase().includes(localFiltro.toLowerCase())
         );
 
   return (
@@ -87,6 +90,16 @@ export default function EventosSection({ eventos }: EventosSectionProps) {
           </div>
         </div>
 
+        {exemplo && <AvisoExemplo />}
+
+        {eventosFiltrados.length === 0 && (
+          <SemDados>
+            {eventos.length === 0
+              ? "Nenhum evento publicado. Acompanhe os avisos nos canais do coletivo."
+              : "Nenhum evento neste local. Escolha “Todos” para ver a agenda completa."}
+          </SemDados>
+        )}
+
         {/* Grid de Flyers Zine / Brutalist Red Frame */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {eventosFiltrados.map((evento) => (
@@ -104,11 +117,13 @@ export default function EventosSection({ eventos }: EventosSectionProps) {
                 {/* Local & Categoria */}
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <span className="px-3 py-1 rounded bg-manifesto text-white font-mono text-xs font-extrabold uppercase tracking-wider">
-                    {evento.local}
+                    {evento.local ?? "Local a confirmar"}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded bg-[#1e1e1e] border border-[#333333] text-zinc-300 text-xs font-mono uppercase">
-                    {evento.categoria}
-                  </span>
+                  {evento.categoria && (
+                    <span className="px-2.5 py-0.5 rounded bg-[#1e1e1e] border border-[#333333] text-zinc-300 text-xs font-mono uppercase">
+                      {evento.categoria}
+                    </span>
+                  )}
                 </div>
 
                 {/* Título Estilo Flyer Brutalista */}
@@ -119,16 +134,19 @@ export default function EventosSection({ eventos }: EventosSectionProps) {
                 {/* Data e Horário */}
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-manifesto font-bold mb-4 pb-3 border-b border-[#262626]">
                   <Calendar className="w-4 h-4" />
-                  <span>{evento.dataHora}</span>
+                  <span>{evento.dataHora ? formatarData(evento.dataHora) : "Data a confirmar"}</span>
                 </div>
 
                 {/* Descrição e Tagline */}
-                <p className="text-zinc-300 text-sm leading-relaxed mb-6">
-                  {evento.tagline || evento.descricao}
-                </p>
+                {(evento.tagline || evento.descricao) && (
+                  <p className="text-zinc-300 text-sm leading-relaxed mb-6">
+                    {evento.tagline || evento.descricao}
+                  </p>
+                )}
               </div>
 
               {/* Botão de Inscrição / WhatsApp */}
+              {evento.linkInscricao && (
               <div className="pt-4 border-t border-[#262626] flex items-center justify-between gap-3">
                 <a
                   href={evento.linkInscricao}
@@ -140,6 +158,7 @@ export default function EventosSection({ eventos }: EventosSectionProps) {
                   <span>Garantir Vaga / WhatsApp</span>
                 </a>
               </div>
+              )}
             </div>
           ))}
         </div>

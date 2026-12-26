@@ -71,8 +71,8 @@ export default function Hero() {
                 <div className="text-[11px] sm:text-xs text-zinc-400">& Praças Públicas</div>
               </div>
               <div>
-                <div className="font-display text-xl sm:text-2xl font-bold text-white">NOTION CMS</div>
-                <div className="text-[11px] sm:text-xs text-zinc-400">Pautas Atualizadas</div>
+                <div className="font-display text-xl sm:text-2xl font-bold text-white">CÂMARA</div>
+                <div className="text-[11px] sm:text-xs text-zinc-400">Pautas em linguagem simples</div>
               </div>
             </div>
           </div>

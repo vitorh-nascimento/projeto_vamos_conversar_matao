@@ -22,7 +22,7 @@
 - [ ] **Build:** Build de produção Next.js concluído com sucesso (`npm run build`).
 - [ ] **Mobile-First:** Layout verificado em telas móveis ($\ge 360\text{px}$, sem overflow horizontal e áreas de toque $\ge 44\text{px}$).
 - [ ] **Rigor Factual:** Todas as informações cívicas e legislativas linkadas para fontes primárias oficiais (`camaramatao.sp.gov.br` / DOEM).
-- [ ] **Resiliência Notion:** Código compatível com o schema do Notion CMS e fallback de dados locais funcional.
+- [ ] **Resiliência Notion:** Código compatível com o schema do Notion CMS e estado "Sem dados no momento" funcional.
 
 ---
 
