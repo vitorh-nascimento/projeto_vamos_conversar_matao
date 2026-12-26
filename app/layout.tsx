@@ -48,21 +48,12 @@ export const metadata: Metadata = {
     siteName: "Vamos Conversar? - Matão-SP",
     locale: "pt_BR",
     type: "website",
-    images: [
-      {
-        url: "/images/mockup-reference.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Vamos Conversar? Matão-SP",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Vamos Conversar? | Matão-SP",
     description:
       "Política, História e Cultura descomplicadas para a juventude e moradores de Matão.",
-    images: ["/images/mockup-reference.jpg"],
   },
 };
 

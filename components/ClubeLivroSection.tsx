@@ -19,16 +19,17 @@ export default function ClubeLivroSection({ livro, exemplo }: ClubeLivroProps) {
 
   const handleShare = () => {
     if (!livro) return;
+    const onde = livro.localEncontro ? ` Local: ${livro.localEncontro}.` : "";
     const quando = livro.dataEncontro ? ` Próximo debate: ${formatarData(livro.dataEncontro)}!` : "";
     if (navigator.share) {
       navigator.share({
         title: `Clube do Livro Matão: ${livro.livro}`,
-        text: `Próximo encontro na Casa Pipa debatendo "${livro.livro}"${livro.leituraSugerida ? ` (${livro.leituraSugerida})` : ""}. Vamos conversar?`,
+        text: `Clube do Livro debatendo "${livro.livro}"${livro.leituraSugerida ? ` (${livro.leituraSugerida})` : ""}.${onde} Vamos conversar?`,
         url: window.location.href,
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(
-        `Clube do Livro Matão - Casa Pipa: ${livro.livro}.${quando}`
+        `Clube do Livro Matão: ${livro.livro}.${quando}${onde}`
       );
       setCopiado(true);
       setTimeout(() => setCopiado(false), 2500);
@@ -82,7 +83,7 @@ export default function ClubeLivroSection({ livro, exemplo }: ClubeLivroProps) {
                   
                   {/* Badge superior */}
                   <div className="text-[10px] font-mono tracking-widest text-red-200 uppercase mb-8 border-b border-white/20 pb-2">
-                    LIVRO DO CICLO • MATÃO
+                    {livro.cicloAtual ? "LIVRO DO CICLO" : "CLUBE DO LIVRO"} • MATÃO
                   </div>
 
                   {/* Título Estilizado no Livro */}
@@ -99,7 +100,7 @@ export default function ClubeLivroSection({ livro, exemplo }: ClubeLivroProps) {
 
                   {/* Rodapé do Livro com detalhes táteis */}
                   <div className="pt-6 border-t border-white/20 flex items-center justify-between text-[11px] font-mono text-red-100">
-                    <span>CASA PIPA</span>
+                    <span>{livro.localEncontro}</span>
                     <span className="px-2 py-0.5 bg-black/40 rounded text-white font-bold">2026</span>
                   </div>
                 </div>

@@ -22,7 +22,7 @@ for (const tela of TELAS) {
       if (m.type() === "error" && !m.location().url.endsWith("/favicon.ico")) erros.push(m.text());
     });
 
-    const imagem = pagina.waitForResponse((r) => r.url().includes("mockup-reference.jpg"));
+    const imagem = pagina.waitForResponse((r) => r.url().includes("roda-de-conversa.jpg"));
     await pagina.goto(site.url);
     assert.equal((await imagem).status(), 200);
 

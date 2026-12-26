@@ -93,8 +93,8 @@ export default function Hero() {
                   <div
                     className="absolute inset-0 bg-cover bg-center filter grayscale contrast-125 brightness-90 transition-transform duration-700 group-hover:scale-105"
                     style={{
-                      backgroundImage: "url('/images/mockup-reference.jpg')",
-                      backgroundPosition: "center 30%",
+                      backgroundImage: "url('/images/roda-de-conversa.jpg')",
+                      backgroundPosition: "center",
                     }}
                   />
                   {/* Gradiente Duotone Vermelho Manifesto Sobreposto */}

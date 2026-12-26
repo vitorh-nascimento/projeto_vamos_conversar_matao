@@ -17,6 +17,8 @@ function semExemplos(html) {
   const texto = html.replaceAll("&#x27;", "'").replaceAll("&amp;", "&");
   for (const exemplo of EXEMPLOS) assert.ok(!texto.includes(exemplo), `exemplo na página: ${exemplo}`);
   assert.ok(!texto.includes("Veias Abertas"));
+  // O mockup tem livro, eventos e pautas de exemplo desenhados na imagem.
+  assert.ok(!texto.includes("mockup-reference"));
 }
 const semScripts = (html) => html.replace(/<script[\s\S]*?<\/script>/g, "");
 const contar = (html, trecho) => semScripts(html).split(trecho).length - 1;
@@ -80,7 +82,7 @@ test("campos ausentes não são inventados", async () => {
   assert.match(html, /Pauta só com título/);
   assert.match(html, /Não informado/);
   assert.match(html, /data não informada/);
-  for (const t of ["Em Votação", "Ciclo Ativo", "Link Direto", "Perguntas Norteadoras", "Invalid Date", "entrada franca", "undefined:"]) {
+  for (const t of ["Em Votação", "Ciclo Ativo", "LIVRO DO CICLO", "CASA PIPA</span>", "Link Direto", "Perguntas Norteadoras", "Invalid Date", "entrada franca", "undefined:"]) {
     assert.equal(contar(html, t), 0, t);
   }
   await conferirTelas("parcial");
