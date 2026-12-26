@@ -107,7 +107,7 @@ export default function Hero() {
                   {/* Badges Flutuantes sobre a Imagem */}
                   <div className="absolute top-4 left-4 z-20 flex flex-col gap-1.5">
                     <span className="px-3 py-1 bg-black/85 backdrop-blur-md border border-white/10 text-[11px] font-mono uppercase tracking-wider text-white rounded">
-                      RODA DE CONVERSA • MATÃO
+                      IMAGEM ILUSTRATIVA
                     </span>
                     <span className="px-2.5 py-0.5 bg-manifesto text-white font-mono text-[10px] uppercase font-bold self-start rounded">
                       CASA PIPA & RUA
