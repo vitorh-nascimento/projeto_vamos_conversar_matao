@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { after, before, beforeEach, test } from "node:test";
-import { subirSite } from "./apoio.mjs";
+import { RAIZ, TELAS, abrirNavegador, subirSite } from "./apoio.mjs";
 import { subirNotionFalso } from "./notion-falso.mjs";
 
 let notion, site;
@@ -86,3 +88,68 @@ test("o 11º envio do mesmo IP recebe 429; outro IP continua livre", async () =>
   assert.equal((await enviar(valido, "10.9.9.9")).status, 429);
   assert.equal((await enviar(valido, "10.9.9.8")).status, 200);
 });
+
+test("falha do Notion recebe 503 e nada é gravado em arquivo", async () => {
+  notion.estado.modo = "falha";
+  const r = await enviar({ tipo: "pauta", texto: "teste" });
+  assert.equal(r.status, 503);
+  assert.match(r.corpo.error, /NÃO foi salva/);
+  assert.ok(!existsSync(path.join(RAIZ, "data")));
+});
+
+test("Notion não configurado recebe 503", async () => {
+  const semNotion = await subirSite({ porta: 5222 });
+  try {
+    const r = await fetch(`${semNotion.url}/api/sugerir-pauta`, {
+      method: "POST",
+      body: JSON.stringify({ tipo: "livro", livro: "teste" }),
+    });
+    assert.equal(r.status, 503);
+  } finally {
+    await semNotion.parar();
+  }
+});
+
+for (const tela of TELAS) {
+  test(`o texto continua no formulário quando o envio falha, em ${tela.width} px`, async () => {
+    const navegador = await abrirNavegador();
+    try {
+      const pagina = await navegador.newPage({
+        viewport: tela,
+        extraHTTPHeaders: { "x-real-ip": `10.1.0.${proximoIp++}` },
+      });
+      await pagina.goto(site.url);
+      const abrir = async () => {
+        await pagina.getByRole("button", { name: "Grupo do WhatsApp" }).click();
+        await pagina.getByRole("dialog").getByRole("button", { name: "Sugerir Pauta" }).click();
+      };
+      const relato = pagina.getByLabel("O que está acontecendo?");
+      const bairro = pagina.getByLabel("Seu Bairro");
+      const botao = pagina.getByRole("button", { name: "Registrar Pauta" });
+
+      notion.estado.modo = "falha";
+      await abrir();
+      await relato.fill("ponto sem cobertura");
+      await bairro.selectOption("Centro");
+      await botao.click();
+      const erro = pagina.getByRole("dialog").getByRole("alert");
+      await erro.waitFor();
+      assert.match(await erro.innerText(), /NÃO foi salva/);
+      if (process.env.TESTE_CAPTURAS) {
+        await pagina.screenshot({ path: path.join(process.env.TESTE_CAPTURAS, `erro-${tela.width}.png`) });
+      }
+
+      await pagina.keyboard.press("Escape");
+      await abrir();
+      assert.equal(await relato.inputValue(), "ponto sem cobertura");
+      assert.equal(await bairro.inputValue(), "Centro");
+
+      notion.estado.modo = "completo";
+      await botao.click();
+      await pagina.getByText("Pauta Recebida").waitFor();
+      assert.equal(notion.estado.criadas.length, 1);
+    } finally {
+      await navegador.close();
+    }
+  });
+}

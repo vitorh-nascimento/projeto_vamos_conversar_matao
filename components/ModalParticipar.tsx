@@ -1,9 +1,33 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
+import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2, CircleAlert, Loader2, ArrowRight } from "lucide-react";
 import { BAIRROS, BAIRRO_NAO_INFORMADO } from "@/lib/bairros";
 import { LIMITES } from "@/lib/sugestao";
+
+const ERRO_SEM_CONEXAO =
+  "Sua sugestão NÃO foi salva: não conseguimos falar com o servidor. Confira sua conexão e tente de novo.";
+
+/** Lê a mensagem de erro mesmo quando a resposta não é JSON (ex.: erro da hospedagem). */
+async function lerErro(res: Response): Promise<string> {
+  const corpo = await res.json().catch(() => null);
+  return corpo?.error || "Sua sugestão NÃO foi salva. Tente de novo mais tarde.";
+}
+
+function ErroEnvio({ mensagem }: { mensagem: string }) {
+  return (
+    <div
+      role="alert"
+      className="flex items-start gap-2 rounded-lg border border-red-500/60 bg-red-950/50 p-3 text-sm text-red-100"
+    >
+      <CircleAlert className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
+      <div>
+        <p>{mensagem}</p>
+        <p className="mt-1 text-red-200">O que você escreveu continua aqui.</p>
+      </div>
+    </div>
+  );
+}
 
 interface ModalParticiparProps {
   isOpen: boolean;
@@ -23,6 +47,7 @@ export default function ModalParticipar({
   const [autorSugestao, setAutorSugestao] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [enviadoSucesso, setEnviadoSucesso] = useState(false);
+  const [erroEnvio, setErroEnvio] = useState("");
   const [mensagemSucesso, setMensagemSucesso] = useState("");
 
   // Ao abrir (ou trocar a aba inicial), volta para a aba pedida. O texto digitado é mantido.
@@ -32,6 +57,7 @@ export default function ModalParticipar({
     setAberturaAnterior(chaveAbertura);
     setActiveTab(defaultTab);
     setEnviadoSucesso(false);
+    setErroEnvio("");
   }
 
   useEffect(() => {
@@ -65,6 +91,7 @@ export default function ModalParticipar({
     if (!pautaTexto.trim() || isSubmitting) return;
 
     setIsSubmitting(true);
+    setErroEnvio("");
     try {
       const res = await fetch("/api/sugerir-pauta", {
         method: "POST",
@@ -76,7 +103,6 @@ export default function ModalParticipar({
         }),
       });
 
-      const data = await res.json();
       if (res.ok) {
         setEnviadoSucesso(true);
         setMensagemSucesso(
@@ -85,11 +111,10 @@ export default function ModalParticipar({
         setPautaTexto("");
         setBairro(BAIRRO_NAO_INFORMADO);
       } else {
-        alert(data.error || "Erro ao registrar a pauta. Tente novamente.");
+        setErroEnvio(await lerErro(res));
       }
-    } catch (err) {
-      console.error(err);
-      alert("Não foi possível enviar no momento. Verifique sua conexão.");
+    } catch {
+      setErroEnvio(ERRO_SEM_CONEXAO);
     } finally {
       setIsSubmitting(false);
     }
@@ -100,6 +125,7 @@ export default function ModalParticipar({
     if (!livroSugestao.trim() || isSubmitting) return;
 
     setIsSubmitting(true);
+    setErroEnvio("");
     try {
       const res = await fetch("/api/sugerir-pauta", {
         method: "POST",
@@ -111,7 +137,6 @@ export default function ModalParticipar({
         }),
       });
 
-      const data = await res.json();
       if (res.ok) {
         setEnviadoSucesso(true);
         setMensagemSucesso(
@@ -120,11 +145,10 @@ export default function ModalParticipar({
         setLivroSugestao("");
         setAutorSugestao("");
       } else {
-        alert(data.error || "Erro ao registrar o livro.");
+        setErroEnvio(await lerErro(res));
       }
-    } catch (err) {
-      console.error(err);
-      alert("Erro ao enviar a indicação. Tente novamente.");
+    } catch {
+      setErroEnvio(ERRO_SEM_CONEXAO);
     } finally {
       setIsSubmitting(false);
     }
@@ -171,6 +195,7 @@ export default function ModalParticipar({
             onClick={() => {
               setActiveTab("whatsapp");
               setEnviadoSucesso(false);
+              setErroEnvio("");
             }}
             className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === "whatsapp"
@@ -184,6 +209,7 @@ export default function ModalParticipar({
             onClick={() => {
               setActiveTab("pauta");
               setEnviadoSucesso(false);
+              setErroEnvio("");
             }}
             className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === "pauta"
@@ -197,6 +223,7 @@ export default function ModalParticipar({
             onClick={() => {
               setActiveTab("livro");
               setEnviadoSucesso(false);
+              setErroEnvio("");
             }}
             className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === "livro"
@@ -350,6 +377,8 @@ export default function ModalParticipar({
                   </p>
                 </div>
 
+                {erroEnvio && <ErroEnvio mensagem={erroEnvio} />}
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -430,6 +459,8 @@ export default function ModalParticipar({
                     className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
                   />
                 </div>
+
+                {erroEnvio && <ErroEnvio mensagem={erroEnvio} />}
 
                 <button
                   type="submit"

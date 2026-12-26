@@ -15,6 +15,9 @@
 # production
 /build
 
+# sugestões salvas por versões antigas do site (podem conter dados pessoais)
+/data/
+
 # misc
 .DS_Store
 *.pem
