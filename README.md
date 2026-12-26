@@ -60,7 +60,7 @@ Para sincronizar suas pautas e eventos diretamente pelo Notion, crie três banco
 | Propriedade | Tipo no Notion | Descrição / Exemplo |
 | :--- | :--- | :--- |
 | `Titulo` | **Title** | Título formatado (ex: *[Vila Santa Cruz] Ônibus nos fins de semana*) |
-| `Bairro` | **Rich Text** ou **Select** | Bairro do morador em Matão (ex: *Paraíso*, *Silveira*, *Centro*) |
+| `Bairro` | **Rich Text** ou **Select** | Bairro do morador em Matão (ex: *Jardim Paraíso*, *Villa Flora*, *Centro*) |
 | `Mensagem` | **Rich Text** | Relato detalhado do morador ou indicação do livro |
 | `Tipo` | **Select** | *Pauta Câmara* ou *Clube do Livro* |
 | `Status` | **Select** | *Novo*, *Em Análise*, *Atendido* |
