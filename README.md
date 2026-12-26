@@ -17,7 +17,7 @@ Esta plataforma web foi desenvolvida com **Next.js (App Router)**, **Tailwind CS
 - **Mobile Ergonomics**: Áreas de clique confortáveis (mínimo de 44x44px), navegação por drawer responsiva, tipografia fluida (`text-3xl sm:text-6xl md:text-7xl`) e zero quebras horizontais de viewport.
 - **Desktop Otimizado**: Grid de 2 a 3 colunas, cards em alto contraste inspirados no layout de fanzines e transparência pública, cards 3D para o livro do mês e mapas com coordenadas geográficas de Matão.
 - **Ultra-Rápido & ISR**: Incremental Static Regeneration com `revalidate = 3600` (revalidação estática horária) e rota para webhook on-demand (`/api/revalidate`), garantindo carregamento instantâneo em conexões móveis 3G/4G.
-- **Fallback Automático (Zero Downtime)**: Caso a integração com o Notion não esteja configurada ou a API fique temporariamente indisponível, a plataforma carrega instantaneamente dados realistas e contextualizados de Matão (`lib/mock-data.ts`).
+- **Sem dados inventados**: Se o Notion não estiver configurado, falhar ou estiver vazio, o site publicado mostra "Sem dados no momento". Os exemplos de `lib/mock-data.ts` aparecem somente em desenvolvimento, sem Notion configurado, e com um aviso.
 
 ---
 
@@ -43,7 +43,9 @@ Para sincronizar suas pautas e eventos diretamente pelo Notion, crie três banco
 | `CicloAtual` | **Checkbox** | Marque `true` para o livro atualmente em debate |
 | `LeituraSugerida` | **Rich Text** | Capítulos da quinzena/mês (ex: *Capítulos 1 e 2*) |
 | `PerguntasNorteadoras` | **Rich Text** | Questões norteadoras separadas por linha para o debate |
-| `DataEncontro` | **Date** | Data e horário do próximo encontro na Casa Pipa |
+| `DataEncontro` | **Date** | Data e horário do próximo encontro |
+| `Local` | **Rich Text** | Opcional. Local do encontro (ex: *Casa Pipa*) |
+| `Sinopse` | **Rich Text** | Opcional. Sinopse do livro |
 
 ### 3. Tabela de Eventos & Ações Comunitárias (`NOTION_DATABASE_EVENTOS_ID`)
 | Propriedade | Tipo no Notion | Descrição / Exemplo |
@@ -87,6 +89,9 @@ NOTION_DATABASE_SUGESTOES_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 # Links de engajamento da comunidade de Matão
 NEXT_PUBLIC_WHATSAPP_URL=https://chat.whatsapp.com/BI41fpXjFJ79IrVGn5u9cm
 NEXT_PUBLIC_INSTAGRAM_URL=https://instagram.com/vamosconversar.matao
+
+# Segredo exigido por POST /api/revalidate (ex.: openssl rand -hex 32)
+REVALIDATION_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 > **Nota:** Lembre-se de conceder acesso aos bancos de dados à sua integração no Notion (**Connections > Connect to...**).
@@ -112,14 +117,37 @@ npm run build
 npm start
 ```
 
+### 4. Verificações
+```bash
+npm run lint
+npm run typecheck
+npm test   # usa um Notion simulado e o Microsoft Edge instalado
+```
+
+---
+
+## 🛡️ Limite de Envios em `/api/sugerir-pauta`
+
+O código aceita até 10 envios por IP a cada 10 minutos, mas essa contagem fica na memória de cada instância. Para valer entre as instâncias da Vercel, crie no painel do projeto uma regra em **Firewall > Configure > New Rule** (disponível em todos os planos):
+
+- **If:** `Request Path` igual a `/api/sugerir-pauta`
+- **Then:** `Rate Limit`, janela fixa de 600 segundos, 10 pedidos, chave `IP`, resposta `429`
+
+A lista de bairros fica em `lib/bairros.ts`.
+
+Antes de publicar, preencha os campos `[PREENCHER: ...]` do aviso de privacidade em `lib/privacidade.ts`.
+
 ---
 
 ## ⚡ Revalidação Sob Demanda (Webhook Notion)
 
 Para atualizar a página inicial sem esperar o ciclo de 1 hora do ISR:
 ```bash
-curl -X POST "http://localhost:3000/api/revalidate"
+curl -X POST "http://localhost:3000/api/revalidate" \
+  -H "x-revalidation-secret: $REVALIDATION_SECRET"
 ```
+
+A rota exige a variável `REVALIDATION_SECRET` e aceita só `POST`. Sem a variável, ela recusa todas as chamadas (503). Segredo ausente, errado ou enviado no endereço (`?secret=`) recebe 401.
 
 ---
 

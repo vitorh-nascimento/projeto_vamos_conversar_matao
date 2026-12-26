@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { Calendar, MessageCircle, ArrowDown, MapPin, Users, BookOpen } from "lucide-react";
 import ModalParticipar from "./ModalParticipar";
 
@@ -72,8 +71,8 @@ export default function Hero() {
                 <div className="text-[11px] sm:text-xs text-zinc-400">& Praças Públicas</div>
               </div>
               <div>
-                <div className="font-display text-xl sm:text-2xl font-bold text-white">NOTION CMS</div>
-                <div className="text-[11px] sm:text-xs text-zinc-400">Pautas Atualizadas</div>
+                <div className="font-display text-xl sm:text-2xl font-bold text-white">CÂMARA</div>
+                <div className="text-[11px] sm:text-xs text-zinc-400">Pautas em linguagem simples</div>
               </div>
             </div>
           </div>
@@ -94,8 +93,8 @@ export default function Hero() {
                   <div
                     className="absolute inset-0 bg-cover bg-center filter grayscale contrast-125 brightness-90 transition-transform duration-700 group-hover:scale-105"
                     style={{
-                      backgroundImage: "url('/images/mockup-reference.jpg')",
-                      backgroundPosition: "center 30%",
+                      backgroundImage: "url('/images/roda-de-conversa.jpg')",
+                      backgroundPosition: "center",
                     }}
                   />
                   {/* Gradiente Duotone Vermelho Manifesto Sobreposto */}

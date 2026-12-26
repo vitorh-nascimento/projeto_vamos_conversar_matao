@@ -10,7 +10,7 @@ import {
   getCamaraPautas,
   getClubeLivroAtual,
   getEventosComunitarios,
-  getNotionSyncStatus,
+  resumirSituacao,
 } from "@/lib/notion";
 
 // Incremental Static Regeneration (ISR) - Revalidação a cada 1 hora (3600 segundos)
@@ -18,11 +18,10 @@ export const revalidate = 3600;
 
 export default async function HomePage() {
   // Carregamento paralelo ultra-rápido no servidor
-  const [camaraPautas, clubeLivro, eventos, syncStatus] = await Promise.all([
+  const [camara, clube, eventos] = await Promise.all([
     getCamaraPautas(),
     getClubeLivroAtual(),
     getEventosComunitarios(),
-    getNotionSyncStatus(),
   ]);
 
   return (
@@ -36,20 +35,22 @@ export default async function HomePage() {
         <Hero />
 
         {/* 2. Fique por Dentro da Câmara Municipal de Matão */}
-        <CamaraSection pautas={camaraPautas} />
+        <CamaraSection pautas={camara.dados} exemplo={camara.situacao === "exemplo"} />
 
         {/* 3. Clube do Livro (Casa Pipa) */}
-        <ClubeLivroSection livro={clubeLivro} />
+        <ClubeLivroSection livro={clube.dados} exemplo={clube.situacao === "exemplo"} />
 
         {/* 4. Agenda Comunitária & Cultura Nerd */}
-        <EventosSection eventos={eventos} />
+        <EventosSection eventos={eventos.dados} exemplo={eventos.situacao === "exemplo"} />
 
         {/* 5. Manifesto e Pilares do Projeto */}
         <ManifestoSection />
       </main>
 
       {/* Rodapé com Links, Localização e Status do CMS */}
-      <Footer syncStatus={syncStatus} />
+      <Footer
+        situacao={resumirSituacao([camara.situacao, clube.situacao, eventos.situacao])}
+      />
     </div>
   );
 }

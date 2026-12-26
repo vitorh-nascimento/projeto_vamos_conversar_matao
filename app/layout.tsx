@@ -48,21 +48,12 @@ export const metadata: Metadata = {
     siteName: "Vamos Conversar? - Matão-SP",
     locale: "pt_BR",
     type: "website",
-    images: [
-      {
-        url: "/images/mockup-reference.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Vamos Conversar? Matão-SP",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Vamos Conversar? | Matão-SP",
     description:
       "Política, História e Cultura descomplicadas para a juventude e moradores de Matão.",
-    images: ["/images/mockup-reference.jpg"],
   },
 };
 
@@ -72,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${oswald.variable} scroll-smooth`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${inter.variable} ${oswald.variable} scroll-smooth`}>
       <body className="min-h-screen bg-[#0A0A0A] text-[#F4F4F5] font-sans antialiased selection:bg-manifesto selection:text-white">
         {children}
       </body>

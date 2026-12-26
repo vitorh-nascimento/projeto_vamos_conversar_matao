@@ -1,7 +1,34 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
+import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2, CircleAlert, Loader2, ArrowRight } from "lucide-react";
+import { BAIRROS, BAIRRO_NAO_INFORMADO } from "@/lib/bairros";
+import { LIMITES } from "@/lib/sugestao";
+import AvisoPrivacidade from "./AvisoPrivacidade";
+
+const ERRO_SEM_CONEXAO =
+  "Sua sugestão NÃO foi salva: não conseguimos falar com o servidor. Confira sua conexão e tente de novo.";
+
+/** Lê a mensagem de erro mesmo quando a resposta não é JSON (ex.: erro da hospedagem). */
+async function lerErro(res: Response): Promise<string> {
+  const corpo = await res.json().catch(() => null);
+  return corpo?.error || "Sua sugestão NÃO foi salva. Tente de novo mais tarde.";
+}
+
+function ErroEnvio({ mensagem }: { mensagem: string }) {
+  return (
+    <div
+      role="alert"
+      className="flex items-start gap-2 rounded-lg border border-red-500/60 bg-red-950/50 p-3 text-sm text-red-100"
+    >
+      <CircleAlert className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
+      <div>
+        <p>{mensagem}</p>
+        <p className="mt-1 text-red-200">O que você escreveu continua aqui.</p>
+      </div>
+    </div>
+  );
+}
 
 interface ModalParticiparProps {
   isOpen: boolean;
@@ -16,18 +43,23 @@ export default function ModalParticipar({
 }: ModalParticiparProps) {
   const [activeTab, setActiveTab] = useState<"whatsapp" | "pauta" | "livro">(defaultTab);
   const [pautaTexto, setPautaTexto] = useState("");
-  const [bairro, setBairro] = useState("");
+  const [bairro, setBairro] = useState<string>(BAIRRO_NAO_INFORMADO);
   const [livroSugestao, setLivroSugestao] = useState("");
   const [autorSugestao, setAutorSugestao] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [enviadoSucesso, setEnviadoSucesso] = useState(false);
+  const [erroEnvio, setErroEnvio] = useState("");
   const [mensagemSucesso, setMensagemSucesso] = useState("");
 
-  useEffect(() => {
+  // Ao abrir (ou trocar a aba inicial), volta para a aba pedida. O texto digitado é mantido.
+  const chaveAbertura = `${defaultTab}-${isOpen}`;
+  const [aberturaAnterior, setAberturaAnterior] = useState(chaveAbertura);
+  if (aberturaAnterior !== chaveAbertura) {
+    setAberturaAnterior(chaveAbertura);
     setActiveTab(defaultTab);
     setEnviadoSucesso(false);
-    setIsSubmitting(false);
-  }, [defaultTab, isOpen]);
+    setErroEnvio("");
+  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -60,31 +92,30 @@ export default function ModalParticipar({
     if (!pautaTexto.trim() || isSubmitting) return;
 
     setIsSubmitting(true);
+    setErroEnvio("");
     try {
       const res = await fetch("/api/sugerir-pauta", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tipo: "pauta",
-          bairro: bairro.trim(),
+          bairro,
           texto: pautaTexto.trim(),
         }),
       });
 
-      const data = await res.json();
       if (res.ok) {
         setEnviadoSucesso(true);
         setMensagemSucesso(
           "Pauta registrada com sucesso na caixa de entrada do coletivo! Ela será analisada pela comissão para virar cobrança e debate na cidade."
         );
         setPautaTexto("");
-        setBairro("");
+        setBairro(BAIRRO_NAO_INFORMADO);
       } else {
-        alert(data.error || "Erro ao registrar a pauta. Tente novamente.");
+        setErroEnvio(await lerErro(res));
       }
-    } catch (err) {
-      console.error(err);
-      alert("Não foi possível enviar no momento. Verifique sua conexão.");
+    } catch {
+      setErroEnvio(ERRO_SEM_CONEXAO);
     } finally {
       setIsSubmitting(false);
     }
@@ -95,6 +126,7 @@ export default function ModalParticipar({
     if (!livroSugestao.trim() || isSubmitting) return;
 
     setIsSubmitting(true);
+    setErroEnvio("");
     try {
       const res = await fetch("/api/sugerir-pauta", {
         method: "POST",
@@ -106,7 +138,6 @@ export default function ModalParticipar({
         }),
       });
 
-      const data = await res.json();
       if (res.ok) {
         setEnviadoSucesso(true);
         setMensagemSucesso(
@@ -115,11 +146,10 @@ export default function ModalParticipar({
         setLivroSugestao("");
         setAutorSugestao("");
       } else {
-        alert(data.error || "Erro ao registrar o livro.");
+        setErroEnvio(await lerErro(res));
       }
-    } catch (err) {
-      console.error(err);
-      alert("Erro ao enviar a indicação. Tente novamente.");
+    } catch {
+      setErroEnvio(ERRO_SEM_CONEXAO);
     } finally {
       setIsSubmitting(false);
     }
@@ -134,18 +164,20 @@ export default function ModalParticipar({
       aria-labelledby="modal-title"
     >
       <div
-        className="relative w-full max-w-lg bg-[#121212] border border-[#262626] rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-150"
+        className="relative flex w-full max-w-lg max-h-[calc(100dvh-2rem)] flex-col bg-[#121212] border border-[#262626] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Botão de Fechar */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-full bg-[#1c1c1c] hover:bg-[#262626] transition-colors focus:outline-none focus:ring-2 focus:ring-manifesto"
+          className="absolute top-4 right-4 z-10 p-2 text-zinc-400 hover:text-white rounded-full bg-[#1c1c1c] hover:bg-[#262626] transition-colors focus:outline-none focus:ring-2 focus:ring-manifesto"
           aria-label="Fechar janela"
         >
           <X className="w-5 h-5" />
         </button>
 
+        {/* Só o conteúdo rola: em telas pequenas, o botão de envio continua acessível */}
+        <div className="overflow-y-auto overscroll-contain p-6 sm:p-8">
         {/* Cabeçalho */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-manifesto bg-manifesto/10 rounded-full border border-manifesto/30 mb-2">
@@ -166,6 +198,7 @@ export default function ModalParticipar({
             onClick={() => {
               setActiveTab("whatsapp");
               setEnviadoSucesso(false);
+              setErroEnvio("");
             }}
             className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === "whatsapp"
@@ -179,6 +212,7 @@ export default function ModalParticipar({
             onClick={() => {
               setActiveTab("pauta");
               setEnviadoSucesso(false);
+              setErroEnvio("");
             }}
             className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === "pauta"
@@ -192,6 +226,7 @@ export default function ModalParticipar({
             onClick={() => {
               setActiveTab("livro");
               setEnviadoSucesso(false);
+              setErroEnvio("");
             }}
             className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2 ${
               activeTab === "livro"
@@ -309,31 +344,45 @@ export default function ModalParticipar({
                 </p>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                  <label htmlFor="sugestao-bairro" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                     Seu Bairro (Matão - SP)
                   </label>
-                  <input
-                    type="text"
-                    placeholder="Ex: Vila Santa Cruz, Paraíso, Silveira, Centro..."
+                  <select
+                    id="sugestao-bairro"
                     value={bairro}
                     onChange={(e) => setBairro(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
-                  />
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
+                  >
+                    <option>{BAIRRO_NAO_INFORMADO}</option>
+                    {BAIRROS.map((nome) => (
+                      <option key={nome}>{nome}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                  <label htmlFor="sugestao-texto" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
                     O que está acontecendo?
                   </label>
                   <textarea
+                    id="sugestao-texto"
                     rows={3}
                     required
+                    maxLength={LIMITES.texto}
+                    aria-describedby="sugestao-texto-limite"
                     placeholder="Descreva a situação (ex: falta de ônibus nos domingos, iluminação na praça, falta de médico no posto...)"
                     value={pautaTexto}
                     onChange={(e) => setPautaTexto(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
                   />
+                  <p id="sugestao-texto-limite" className="mt-1 text-right text-xs text-zinc-400">
+                    {pautaTexto.length} de {LIMITES.texto} caracteres
+                  </p>
                 </div>
+
+                <AvisoPrivacidade />
+
+                {erroEnvio && <ErroEnvio mensagem={erroEnvio} />}
 
                 <button
                   type="submit"
@@ -386,12 +435,14 @@ export default function ModalParticipar({
                 </p>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                    Título do Livro
+                  <label htmlFor="sugestao-livro" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    Título do Livro (até {LIMITES.livro} caracteres)
                   </label>
                   <input
+                    id="sugestao-livro"
                     type="text"
                     required
+                    maxLength={LIMITES.livro}
                     placeholder="Ex: Quarto de Despejo, Pedagogia do Oprimido..."
                     value={livroSugestao}
                     onChange={(e) => setLivroSugestao(e.target.value)}
@@ -400,10 +451,12 @@ export default function ModalParticipar({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
-                    Autor(a)
+                  <label htmlFor="sugestao-autor" className="block text-xs font-semibold text-zinc-400 uppercase mb-1">
+                    Autor(a) (até {LIMITES.autor} caracteres)
                   </label>
                   <input
+                    id="sugestao-autor"
+                    maxLength={LIMITES.autor}
                     type="text"
                     placeholder="Ex: Carolina Maria de Jesus, Paulo Freire..."
                     value={autorSugestao}
@@ -411,6 +464,10 @@ export default function ModalParticipar({
                     className="w-full px-3.5 py-2.5 bg-[#171717] border border-[#262626] rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-manifesto focus:ring-1 focus:ring-manifesto text-sm"
                   />
                 </div>
+
+                <AvisoPrivacidade />
+
+                {erroEnvio && <ErroEnvio mensagem={erroEnvio} />}
 
                 <button
                   type="submit"
@@ -433,6 +490,7 @@ export default function ModalParticipar({
             )}
           </div>
         )}
+        </div>
       </div>
     </div>
   );

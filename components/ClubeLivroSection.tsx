@@ -3,27 +3,33 @@
 import React, { useState } from "react";
 import { BookOpen, Calendar, MapPin, HelpCircle, ChevronDown, ChevronUp, Share2, Sparkles } from "lucide-react";
 import { ClubeLivro } from "@/lib/types";
+import { formatarData } from "@/lib/datas";
+import { AvisoExemplo, SemDados } from "./EstadoDados";
 import ModalParticipar from "./ModalParticipar";
 
 interface ClubeLivroProps {
-  livro: ClubeLivro;
+  livro: ClubeLivro | null;
+  exemplo?: boolean;
 }
 
-export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
+export default function ClubeLivroSection({ livro, exemplo }: ClubeLivroProps) {
   const [expandPerguntas, setExpandPerguntas] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [copiado, setCopiado] = useState(false);
 
   const handleShare = () => {
+    if (!livro) return;
+    const onde = livro.localEncontro ? ` Local: ${livro.localEncontro}.` : "";
+    const quando = livro.dataEncontro ? ` Próximo debate: ${formatarData(livro.dataEncontro)}!` : "";
     if (navigator.share) {
       navigator.share({
         title: `Clube do Livro Matão: ${livro.livro}`,
-        text: `Próximo encontro na Casa Pipa debatendo "${livro.livro}" (${livro.leituraSugerida}). Vamos conversar?`,
+        text: `Clube do Livro debatendo "${livro.livro}"${livro.leituraSugerida ? ` (${livro.leituraSugerida})` : ""}.${onde} Vamos conversar?`,
         url: window.location.href,
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(
-        `Clube do Livro Matão - Casa Pipa: ${livro.livro}. Próximo debate: ${livro.dataEncontro}!`
+        `Clube do Livro Matão: ${livro.livro}.${quando}${onde}`
       );
       setCopiado(true);
       setTimeout(() => setCopiado(false), 2500);
@@ -53,7 +59,14 @@ export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
           </p>
         </div>
 
+        {exemplo && <AvisoExemplo />}
+
         {/* Bloco Principal em Alto Contraste */}
+        {!livro ? (
+          <SemDados>
+            O próximo livro ainda não foi publicado. Acompanhe os avisos nos canais do coletivo.
+          </SemDados>
+        ) : (
         <div className="bg-[#121212] border border-[#262626] rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl relative">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -70,14 +83,16 @@ export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
                   
                   {/* Badge superior */}
                   <div className="text-[10px] font-mono tracking-widest text-red-200 uppercase mb-8 border-b border-white/20 pb-2">
-                    LIVRO DO CICLO • MATÃO
+                    {livro.cicloAtual ? "LIVRO DO CICLO" : "CLUBE DO LIVRO"} • MATÃO
                   </div>
 
                   {/* Título Estilizado no Livro */}
                   <div className="space-y-2 mb-12">
-                    <span className="block font-display text-xl sm:text-2xl font-bold tracking-wider text-red-200 uppercase">
-                      {livro.autor.toUpperCase()}
-                    </span>
+                    {livro.autor && (
+                      <span className="block font-display text-xl sm:text-2xl font-bold tracking-wider text-red-200 uppercase">
+                        {livro.autor}
+                      </span>
+                    )}
                     <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-white leading-none tracking-tight">
                       {livro.livro}
                     </h3>
@@ -85,7 +100,7 @@ export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
 
                   {/* Rodapé do Livro com detalhes táteis */}
                   <div className="pt-6 border-t border-white/20 flex items-center justify-between text-[11px] font-mono text-red-100">
-                    <span>CASA PIPA</span>
+                    <span>{livro.localEncontro}</span>
                     <span className="px-2 py-0.5 bg-black/40 rounded text-white font-bold">2026</span>
                   </div>
                 </div>
@@ -102,35 +117,46 @@ export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
                 
                 {/* Badges de Cronograma */}
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="px-3.5 py-1.5 rounded-full bg-manifesto text-white font-bold text-xs uppercase tracking-wider">
-                    Ciclo Ativo
-                  </span>
+                  {livro.cicloAtual && (
+                    <span className="px-3.5 py-1.5 rounded-full bg-manifesto text-white font-bold text-xs uppercase tracking-wider">
+                      Ciclo Ativo
+                    </span>
+                  )}
                   <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1b1b1b] border border-[#2b2b2b] text-xs font-medium text-zinc-300">
                     <Calendar className="w-3.5 h-3.5 text-manifesto" />
-                    <span>{livro.dataEncontro}</span>
+                    <span>
+                      {livro.dataEncontro ? formatarData(livro.dataEncontro) : "Data a confirmar"}
+                    </span>
                   </div>
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1b1b1b] border border-[#2b2b2b] text-xs font-medium text-zinc-300">
-                    <MapPin className="w-3.5 h-3.5 text-manifesto" />
-                    <span>{livro.localEncontro}</span>
-                  </div>
+                  {livro.localEncontro && (
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1b1b1b] border border-[#2b2b2b] text-xs font-medium text-zinc-300">
+                      <MapPin className="w-3.5 h-3.5 text-manifesto" />
+                      <span>{livro.localEncontro}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Título & Leitura Recomendada */}
                 <div>
                   <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                    {livro.autor}: {livro.livro}
+                    {livro.autor ? `${livro.autor}: ${livro.livro}` : livro.livro}
                   </h3>
-                  <div className="inline-block px-3 py-1 bg-[#1f1f1f] border-l-4 border-manifesto text-sm font-mono text-zinc-200">
-                    Leitura da Quinzena: <span className="text-white font-bold">{livro.leituraSugerida}</span>
-                  </div>
+                  {livro.leituraSugerida && (
+                    <div className="inline-block px-3 py-1 bg-[#1f1f1f] border-l-4 border-manifesto text-sm font-mono text-zinc-200">
+                      Leitura da Quinzena: <span className="text-white font-bold">{livro.leituraSugerida}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Sinopse Curta */}
-                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                  {livro.sinopse}
-                </p>
+                {livro.sinopse && (
+                  <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                    {livro.sinopse}
+                  </p>
+                )}
 
                 {/* Accordion das Perguntas Norteadoras */}
+                {livro.perguntasNorteadoras.length > 0 && (
                 <div className="border border-[#262626] rounded-xl bg-[#171717] overflow-hidden">
                   <button
                     onClick={() => setExpandPerguntas(!expandPerguntas)}
@@ -165,6 +191,7 @@ export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
                     </div>
                   )}
                 </div>
+                )}
 
               </div>
 
@@ -189,7 +216,7 @@ export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
                 </div>
 
                 <div className="text-xs text-zinc-400 text-center sm:text-right font-mono">
-                  Sincronizado via Notion CMS
+                  {exemplo ? "Dados de exemplo" : "Sincronizado via Notion CMS"}
                 </div>
               </div>
 
@@ -198,6 +225,7 @@ export default function ClubeLivroSection({ livro }: ClubeLivroProps) {
           </div>
 
         </div>
+        )}
 
       </div>
 

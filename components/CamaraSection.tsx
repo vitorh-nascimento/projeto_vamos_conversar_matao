@@ -3,12 +3,15 @@
 import React, { useState } from "react";
 import { Landmark, Calendar, ExternalLink, ArrowRight, Filter, Info, CheckCircle, Clock, Archive } from "lucide-react";
 import { CamaraPauta } from "@/lib/types";
+import { formatarData } from "@/lib/datas";
+import { AvisoExemplo, SemDados } from "./EstadoDados";
 
 interface CamaraSectionProps {
   pautas: CamaraPauta[];
+  exemplo?: boolean;
 }
 
-export default function CamaraSection({ pautas }: CamaraSectionProps) {
+export default function CamaraSection({ pautas, exemplo }: CamaraSectionProps) {
   const [selectedTema, setSelectedTema] = useState<string>("Todos");
   const [activeModalPauta, setActiveModalPauta] = useState<CamaraPauta | null>(null);
 
@@ -72,7 +75,25 @@ export default function CamaraSection({ pautas }: CamaraSectionProps) {
           </p>
         </div>
 
+        {exemplo && <AvisoExemplo />}
+
+        {pautas.length === 0 && (
+          <SemDados>
+            Ainda não há pautas da Câmara para mostrar aqui. Consulte o{" "}
+            <a
+              href="https://www.camaramatao.sp.gov.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white underline underline-offset-4"
+            >
+              portal oficial da Câmara de Matão
+            </a>
+            .
+          </SemDados>
+        )}
+
         {/* Filtros por Tema (Scroll Horizontal no Mobile para Conforto) */}
+        {pautas.length > 0 && (
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
           <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400 mr-2 shrink-0">
             <Filter className="w-3.5 h-3.5 text-manifesto" />
@@ -92,6 +113,7 @@ export default function CamaraSection({ pautas }: CamaraSectionProps) {
             </button>
           ))}
         </div>
+        )}
 
         {/* Grid de Cards da Câmara - Estilo Alto Contraste (Branco puro conforme Mockup) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -119,11 +141,7 @@ export default function CamaraSection({ pautas }: CamaraSectionProps) {
                   <Calendar className="w-3.5 h-3.5 text-manifesto" />
                   <span>
                     Sessão da Câmara:{" "}
-                    {new Date(pauta.data).toLocaleDateString("pt-BR", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    })}
+                    {pauta.data ? formatarData(pauta.data) : "data não informada"}
                   </span>
                 </div>
 
@@ -199,7 +217,8 @@ export default function CamaraSection({ pautas }: CamaraSectionProps) {
               </h3>
 
               <div className="text-xs font-mono text-zinc-600 mb-6">
-                Data do Registro: {activeModalPauta.data} • Câmara Municipal de Matão
+                Sessão da Câmara:{" "}
+                {activeModalPauta.data ? formatarData(activeModalPauta.data) : "data não informada"} • Câmara Municipal de Matão
               </div>
 
               <div className="space-y-4 mb-8 text-sm sm:text-base leading-relaxed text-zinc-800">
