@@ -23,11 +23,14 @@ export default function ModalParticipar({
   const [enviadoSucesso, setEnviadoSucesso] = useState(false);
   const [mensagemSucesso, setMensagemSucesso] = useState("");
 
-  useEffect(() => {
+  // Ao abrir (ou trocar a aba inicial), volta para a aba pedida. O texto digitado é mantido.
+  const chaveAbertura = `${defaultTab}-${isOpen}`;
+  const [aberturaAnterior, setAberturaAnterior] = useState(chaveAbertura);
+  if (aberturaAnterior !== chaveAbertura) {
+    setAberturaAnterior(chaveAbertura);
     setActiveTab(defaultTab);
     setEnviadoSucesso(false);
-    setIsSubmitting(false);
-  }, [defaultTab, isOpen]);
+  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

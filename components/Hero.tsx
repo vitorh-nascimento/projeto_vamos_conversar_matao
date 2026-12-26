@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { Calendar, MessageCircle, ArrowDown, MapPin, Users, BookOpen } from "lucide-react";
 import ModalParticipar from "./ModalParticipar";
 
