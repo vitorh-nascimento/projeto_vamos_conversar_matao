@@ -135,7 +135,7 @@ O código aceita até 10 envios por IP a cada 10 minutos, mas essa contagem fica
 
 A lista de bairros fica em `lib/bairros.ts`.
 
-Antes de publicar, preencha os campos `[PREENCHER: ...]` do aviso de privacidade em `lib/privacidade.ts`.
+O responsável, o prazo de guarda e o contato do aviso de privacidade ficam em `lib/privacidade.ts`. As sugestões não são apagadas sozinhas: exclua do Notion as que passarem do prazo.
 
 ---
 
