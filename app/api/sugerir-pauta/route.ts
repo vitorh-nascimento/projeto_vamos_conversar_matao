@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { excedeuLimite, ipDoPedido, LIMITE_JANELA_S } from "@/lib/limite-envios";
-import { criarNotion } from "@/lib/notion-client";
+import { codigoDoErro, criarNotion } from "@/lib/notion-client";
 import { TAMANHO_MAXIMO_CORPO, validarSugestao } from "@/lib/sugestao";
 
 export async function POST(request: NextRequest) {
@@ -131,22 +131,20 @@ export async function POST(request: NextRequest) {
         }),
       });
 
-      console.log(`[Notion Inbox] Nova sugestão gravada com sucesso: "${tituloFormatado}"`);
+      // Nunca registre bairro, relato, livro ou autor nos logs.
+      console.log("[Notion Inbox] Nova sugestão gravada com sucesso.");
 
       return NextResponse.json({
         success: true,
         destination: "notion",
         message: "Sugestão cadastrada com sucesso na caixa de entrada do Notion!",
       });
-    } catch (notionError: any) {
-      console.error(
-        "[Notion Inbox] Erro ao gravar sugestão no Notion.",
-        notionError
-      );
+    } catch (erro) {
+      console.error(`[Notion Inbox] Erro ao gravar sugestão no Notion: ${codigoDoErro(erro)}`);
       return naoSalvo();
     }
-  } catch (err: any) {
-    console.error("[API sugerir-pauta] Erro interno:", err);
+  } catch (erro) {
+    console.error(`[API sugerir-pauta] Erro interno: ${codigoDoErro(erro)}`);
     return NextResponse.json(
       { error: "Erro interno ao processar a sugestão." },
       { status: 500 }

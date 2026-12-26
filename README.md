@@ -135,6 +135,8 @@ O código aceita até 10 envios por IP a cada 10 minutos, mas essa contagem fica
 
 A lista de bairros fica em `lib/bairros.ts`.
 
+Antes de publicar, preencha os campos `[PREENCHER: ...]` do aviso de privacidade em `lib/privacidade.ts`.
+
 ---
 
 ## ⚡ Revalidação Sob Demanda (Webhook Notion)

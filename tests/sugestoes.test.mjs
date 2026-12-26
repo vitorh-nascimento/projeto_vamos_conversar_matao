@@ -153,3 +153,65 @@ for (const tela of TELAS) {
     }
   });
 }
+
+test("os logs não repetem bairro, relato, livro nem autor", async () => {
+  const marca = "MARCASECRETA";
+  const pauta = { tipo: "pauta", bairro: "Vivelândia", texto: `${marca} relato` };
+  const livro = { tipo: "livro", livro: `${marca} obra`, autor: `${marca} autora` };
+  for (const [modo, status] of [["completo", 200], ["recusa", 503], ["falha", 503]]) {
+    notion.estado.modo = modo;
+    assert.equal((await enviar(pauta)).status, status);
+    assert.equal((await enviar(livro)).status, status);
+  }
+  assert.equal((await enviar(`{"texto": "${marca}`)).status, 400);
+  assert.equal((await enviar({ ...pauta, bairro: marca })).status, 400);
+
+  const saida = site.saida();
+  assert.match(saida, /Nova sugestão gravada/);
+  assert.match(saida, /validation_error/);
+  assert.ok(!saida.includes(marca));
+  assert.ok(!saida.includes("Vivelândia"));
+});
+
+for (const tela of TELAS) {
+  test(`aviso de privacidade antes do botão, que é alcançável em ${tela.width} px`, async () => {
+    const navegador = await abrirNavegador();
+    try {
+      const pagina = await navegador.newPage({ viewport: tela });
+      await pagina.goto(site.url);
+      await pagina.getByRole("button", { name: "Grupo do WhatsApp" }).click();
+      const modal = pagina.getByRole("dialog");
+      for (const [aba, enviarBotao] of [
+        ["Sugerir Pauta", "Registrar Pauta"],
+        ["Clube do Livro", "Sugerir para a Curadoria"],
+      ]) {
+        await modal.getByRole("button", { name: aba }).click();
+        const aviso = modal.getByRole("region", { name: "Aviso de privacidade" });
+        const botao = modal.getByRole("button", { name: enviarBotao });
+        await aviso.scrollIntoViewIfNeeded();
+        for (const t of ["Notion", "Responsável", "exclusão", "outras pessoas"]) {
+          assert.ok((await aviso.innerText()).includes(t), t);
+        }
+        // Rolagem com a roda do mouse, como a pessoa faria.
+        const area = await aviso.boundingBox();
+        await pagina.mouse.move(tela.width / 2, tela.height / 2);
+        await pagina.mouse.wheel(0, 3000);
+        await pagina.waitForTimeout(200);
+        const caixa = await botao.boundingBox();
+        assert.ok(area && caixa.y >= 0 && caixa.y + caixa.height <= tela.height, `${aba}: botão fora da tela`);
+        const avisoDepois = await aviso.boundingBox();
+        assert.ok(avisoDepois.y < caixa.y, "aviso vem antes do botão");
+        assert.ok(await modal.getByRole("button", { name: "Fechar janela" }).isVisible());
+        const largura = await modal.evaluate((e) => e.scrollWidth);
+        assert.ok(largura <= tela.width);
+        if (process.env.TESTE_CAPTURAS) {
+          await pagina.screenshot({
+            path: path.join(process.env.TESTE_CAPTURAS, `aviso-${aba.split(" ")[0]}-${tela.width}.png`),
+          });
+        }
+      }
+    } finally {
+      await navegador.close();
+    }
+  });
+}

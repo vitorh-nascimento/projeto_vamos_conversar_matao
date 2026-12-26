@@ -95,7 +95,8 @@ export async function subirNotionFalso(porta) {
       let bruto = "";
       for await (const parte of req) bruto += parte;
       const pagina = JSON.parse(bruto);
-      if (passaDoLimite(pagina)) {
+      // No modo "recusa", a mensagem de erro repete o que foi enviado.
+      if (estado.modo === "recusa" || passaDoLimite(pagina)) {
         return responder(400, { object: "error", status: 400, code: "validation_error", message: bruto });
       }
       estado.criadas.push(pagina);

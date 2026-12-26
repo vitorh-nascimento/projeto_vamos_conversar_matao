@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { X, MessageCircle, Instagram, BookOpen, Send, Sparkles, MapPin, CheckCircle2, CircleAlert, Loader2, ArrowRight } from "lucide-react";
 import { BAIRROS, BAIRRO_NAO_INFORMADO } from "@/lib/bairros";
 import { LIMITES } from "@/lib/sugestao";
+import AvisoPrivacidade from "./AvisoPrivacidade";
 
 const ERRO_SEM_CONEXAO =
   "Sua sugestão NÃO foi salva: não conseguimos falar com o servidor. Confira sua conexão e tente de novo.";
@@ -163,18 +164,20 @@ export default function ModalParticipar({
       aria-labelledby="modal-title"
     >
       <div
-        className="relative w-full max-w-lg bg-[#121212] border border-[#262626] rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-150"
+        className="relative flex w-full max-w-lg max-h-[calc(100dvh-2rem)] flex-col bg-[#121212] border border-[#262626] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Botão de Fechar */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-full bg-[#1c1c1c] hover:bg-[#262626] transition-colors focus:outline-none focus:ring-2 focus:ring-manifesto"
+          className="absolute top-4 right-4 z-10 p-2 text-zinc-400 hover:text-white rounded-full bg-[#1c1c1c] hover:bg-[#262626] transition-colors focus:outline-none focus:ring-2 focus:ring-manifesto"
           aria-label="Fechar janela"
         >
           <X className="w-5 h-5" />
         </button>
 
+        {/* Só o conteúdo rola: em telas pequenas, o botão de envio continua acessível */}
+        <div className="overflow-y-auto overscroll-contain p-6 sm:p-8">
         {/* Cabeçalho */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-manifesto bg-manifesto/10 rounded-full border border-manifesto/30 mb-2">
@@ -377,6 +380,8 @@ export default function ModalParticipar({
                   </p>
                 </div>
 
+                <AvisoPrivacidade />
+
                 {erroEnvio && <ErroEnvio mensagem={erroEnvio} />}
 
                 <button
@@ -460,6 +465,8 @@ export default function ModalParticipar({
                   />
                 </div>
 
+                <AvisoPrivacidade />
+
                 {erroEnvio && <ErroEnvio mensagem={erroEnvio} />}
 
                 <button
@@ -483,6 +490,7 @@ export default function ModalParticipar({
             )}
           </div>
         )}
+        </div>
       </div>
     </div>
   );
